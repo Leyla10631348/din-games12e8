@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>بازی آموزشی درس هشتم دین و زندگی دوازدهم انسانی: بازگشت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-elevated: #fdf9f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --btn-outline-border: #c4b29e;
+      --primary-border: #c98a6b;
+      --tertiary-border: #b5d6c9;
+      --error-border: #e5b4b4;
+
+      /* Accents & Semantic */
+      --primary: #b84a24;
+      --primary-hover: #9e3d1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f5ebd9;
+      --on-secondary-container: #694916;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+      --on-error-container: #8a1d1d;
+
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Typography */
+      --font-headline: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', sans-serif;
+      --font-quran: 'Amiri', serif;
+      --font-nastaliq: 'Noto Nastaliq Urdu', serif;
+
+      /* Type Scale (Dashboard / Interactive Game) */
+      --display-size: clamp(1.85rem, 1.4rem + 1.3vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.78rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.25);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero & Bismillah Calligraphy */
+    .hero-shell {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      position: relative;
+    }
+    .bismillah-wrap {
+      text-align: center;
+      margin-bottom: var(--space-md);
+    }
+    .bismillah-text {
+      font-family: var(--font-nastaliq);
+      font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 2.2;
+      margin: 0;
+      display: inline-block;
+    }
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-sm) var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 60ch;
+    }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--primary-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-error {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Student Identity Card */
+    .student-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .student-form-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .field-group {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+    .form-feedback {
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+      min-height: 1.4em;
+      color: var(--on-surface-variant);
+    }
+    .form-feedback.is-error { color: var(--error); font-weight: 600; }
+    .form-feedback.is-success { color: var(--positive); font-weight: 600; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border-color: var(--btn-outline-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-emerald {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--on-tertiary-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    /* KPI Arch Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .arch-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .arch-value {
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-weight: 800;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--primary);
+    }
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Workspace Navigation Tabs */
+    .nav-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-xl);
+      border: var(--warm-hairline);
+    }
+    .nav-tab {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      background: var(--surface-elevated);
+      color: var(--primary);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .workspace-panel {
+      display: none;
+      animation: fadeDrift var(--dur-long) var(--ease-out);
+    }
+    .workspace-panel.is-active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    @keyframes fadeDrift {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+
+    /* Stage Cards Grid */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .stage-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+    .stage-card.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+    }
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stage-num {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .stage-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .stage-summary {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.6;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stage-card.is-selected .progress-fill {
+      background: var(--primary);
+    }
+
+    /* Filter Chips Bar */
+    .filter-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-elevated);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .filter-chip.is-active {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Game Arena */
+    .arena-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow-raised);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .arena-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.is-fast {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border);
+    }
+
+    /* Quranic / Hadith Callout Frame */
+    .quran-frame {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .arabic-verse {
+      font-family: var(--font-quran);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.8rem);
+      line-height: 2.1;
+      color: var(--on-surface);
+      text-align: center;
+      margin: 0;
+      direction: rtl;
+    }
+    .verse-translation {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .verse-source {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    .question-prompt {
+      font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .hint-box {
+      background: var(--secondary-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-secondary-container);
+      font-size: var(--body-size);
+      display: none;
+    }
+    .hint-box.is-visible { display: block; }
+
+    /* MCQ & Mystery Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 620px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 500;
+      line-height: 1.6;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .option-btn.is-correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* True / False Grid */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 480px) {
+      .tf-grid { grid-template-columns: 1fr; }
+    }
+    .tf-btn {
+      min-height: 72px;
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tf-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .tf-btn.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .tf-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    /* Matching Game */
+    .matching-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @container (max-width: 620px) {
+      .matching-layout { grid-template-columns: 1fr; }
+    }
+    .match-col {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-col-title {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .match-item {
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .match-item:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .match-item.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    .match-item.is-paired {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .match-item.is-mismatch {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .match-badge {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      font-size: var(--label-size);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .match-item.is-paired .match-badge {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* Mystery Clues */
+    .clue-card {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      color: var(--on-primary-container);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+
+    /* Descriptive Answer */
+    .essay-wrap {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .essay-input {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      resize: vertical;
+    }
+    .essay-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Feedback Box */
+    .feedback-card {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: none;
+      gap: var(--space-sm);
+      border: 1px solid var(--outline-variant);
+    }
+    .feedback-card.is-visible { display: grid; }
+    .feedback-card.is-positive {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary-border);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-card.is-negative {
+      background: var(--error-container);
+      border-color: var(--error-border);
+      color: var(--on-error-container);
+    }
+    .feedback-card.is-partial {
+      background: var(--secondary-container);
+      border-color: var(--outline-variant);
+      color: var(--on-secondary-container);
+    }
+    .feedback-title {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.8;
+    }
+    .feedback-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Study Explorer Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .concept-card h3 {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .concept-card p, .concept-card li {
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.75;
+    }
+    .concept-card ul {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .badge-tile {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      opacity: 0.65;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .badge-tile.is-unlocked {
+      opacity: 1;
+      background: var(--primary-container);
+      border-color: var(--primary-border);
+      box-shadow: var(--soft-shadow);
+    }
+    .badge-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-tile.is-unlocked .badge-icon-circle {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Leaderboard Table */
+    .table-wrap {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--soft-shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    thead {
+      background: var(--surface-container);
+    }
+    th {
+      padding: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    tr.is-current-student {
+      background: var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Progress Report Bars */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .report-card {
+      background: var(--surface-elevated);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      align-content: start;
+    }
+    .bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-lg);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-shell { padding: var(--space-lg) var(--space-md); }
+      .hero-top-grid { grid-template-columns: 1fr; gap: var(--space-md); }
+      .arena-panel { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero & Bismillah Opening -->
+    <header class="hero-shell">
+      <div class="bismillah-wrap">
+        <p class="bismillah-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      </div>
+      <div class="ornament-rule" aria-hidden="true">◆ &nbsp; درس هشتم دین و زندگی (۳) &nbsp; ◆</div>
+
+      <div class="hero-top-grid">
+        <div>
+          <h1 class="hero-title">بازی آموزشی تعاملی: <em>«بازگشت»</em></h1>
+          <p class="hero-subtitle">
+            پایه دوازدهم رشته ادبیات و علوم انسانی — سفر اندیشه‌ورزانه در حقیقت توبه، شناخت حیله‌های شیطان، جبران حق‌الله و حق‌الناس و تدبر در آیات و احادیث درس
+          </p>
+          <div class="meta-pills">
+            <span class="badge-emerald">
+              <i data-lucide="user-check" width="16" height="16" aria-hidden="true"></i>
+              تهیه‌کننده: لیلا بیگی خردمند
+            </span>
+            <span class="badge-brass">
+              <i data-lucide="layers" width="16" height="16" aria-hidden="true"></i>
+              ۴ مرحله سطح‌بندی‌شده • ۶ گونه پرسش تعاملی
+            </span>
+          </div>
+        </div>
+
+        <div class="student-box">
+          <div class="student-form-row">
+            <div class="field-group">
+              <label for="student-name-input" class="field-label">نام و نام خانوادگی دانش‌آموز</label>
+              <input type="text" id="student-name-input" class="text-input" maxlength="60" autocomplete="name" aria-describedby="student-name-feedback">
+            </div>
+            <button type="button" class="btn btn-primary" id="save-student-btn" onclick="saveStudentProfile()">
+              <i data-lucide="sparkles" width="18" height="18" aria-hidden="true"></i>
+              ثبت و ورود به بازی
+            </button>
+          </div>
+          <div id="student-name-feedback" class="form-feedback" aria-live="polite">
+            نام کامل خود را وارد کنید تا امتیازات، نشان‌ها و کارنامه پیشرفت شما ثبت شود.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Top KPI Row -->
+    <section aria-label="خلاصه وضعیت دانش‌آموز" class="kpi-grid">
+      <div class="arch-card is-featured">
+        <div class="arch-label">امتیاز کل و رتبه معنوی</div>
+        <div class="arch-value" id="kpi-score">۰</div>
+        <div class="arch-caption" id="kpi-rank-title">رهرو آغازگر</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">پیشرفت در کل درس</div>
+        <div class="arch-value" id="kpi-progress">۰٪</div>
+        <div class="arch-caption" id="kpi-completed-count">۰ از ۲۸ چالش</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">دقت پاسخ‌گویی</div>
+        <div class="arch-value" id="kpi-accuracy">۰٪</div>
+        <div class="arch-caption" id="kpi-streak">بیشترین زنجیره: ۰ پاسخ پیاپی</div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-label">نشان‌های افتخار</div>
+        <div class="arch-value" id="kpi-badges">۰ از ۶</div>
+        <div class="arch-caption" id="kpi-time">زمان کل فعالیت: ۰۰:۰۰</div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Navigation -->
+    <nav class="nav-ribbon" aria-label="بخش‌های اصلی سامانه">
+      <button type="button" class="nav-tab is-active" id="tab-btn-play" onclick="switchWorkspace('play')">
+        <i data-lucide="gamepad-2" width="18" height="18" aria-hidden="true"></i>
+        مراحل و عرصه بازی
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-study" onclick="switchWorkspace('study')">
+        <i data-lucide="book-open-check" width="18" height="18" aria-hidden="true"></i>
+        بانک آیات، احادیث و مفاهیم
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-leaderboard" onclick="switchWorkspace('leaderboard')">
+        <i data-lucide="award" width="18" height="18" aria-hidden="true"></i>
+        نشان‌ها و جدول رتبه‌بندی
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-report" onclick="switchWorkspace('report')">
+        <i data-lucide="bar-chart-3" width="18" height="18" aria-hidden="true"></i>
+        کارنامه پیشرفت و راهنما
+      </button>
+    </nav>
+
+    <!-- WORKSPACE 1: PLAY & STAGES -->
+    <main id="workspace-play" class="workspace-panel is-active">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">انتخاب مرحله و سطح چالش</h2>
+          <p class="section-desc">از سطح آسان تا دشوار پیش بروید یا مستقیماً گونه پرسش دلخواه خود را انتخاب کنید.</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="startAllUnanswered()">
+            <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+            ادامه چالش‌های باقی‌مانده
+          </button>
+        </div>
+      </div>
+
+      <div class="stages-grid" id="stages-grid"></div>
+
+      <div class="filter-panel">
+        <div class="chip-group" role="group" aria-label="فیلتر بر اساس نوع بازی">
+          <span class="field-label">گونه بازی:</span>
+          <button type="button" class="filter-chip is-active" data-type="all" onclick="setTypeFilter('all', this)">همه گونه‌ها</button>
+          <button type="button" class="filter-chip" data-type="mcq" onclick="setTypeFilter('mcq', this)">چهارگزینه‌ای</button>
+          <button type="button" class="filter-chip" data-type="tf" onclick="setTypeFilter('tf', this)">درست / نادرست</button>
+          <button type="button" class="filter-chip" data-type="match" onclick="setTypeFilter('match', this)">جورکردنی</button>
+          <button type="button" class="filter-chip" data-type="mystery" onclick="setTypeFilter('mystery', this)">معمایی</button>
+          <button type="button" class="filter-chip" data-type="quran" onclick="setTypeFilter('quran', this)">مفهومی و آیه‌شناسی</button>
+          <button type="button" class="filter-chip" data-type="essay" onclick="setTypeFilter('essay', this)">تشریحی هوشمند</button>
+        </div>
+        <div class="chip-group" role="group" aria-label="فیلتر بر اساس سطح دشواری">
+          <span class="field-label">سطح:</span>
+          <button type="button" class="filter-chip is-active" data-diff="all" onclick="setDiffFilter('all', this)">همه</button>
+          <button type="button" class="filter-chip" data-diff="آسان" onclick="setDiffFilter('آسان', this)">آسان</button>
+          <button type="button" class="filter-chip" data-diff="متوسط" onclick="setDiffFilter('متوسط', this)">متوسط</button>
+          <button type="button" class="filter-chip" data-diff="چالش‌برانگیز" onclick="setDiffFilter('چالش‌برانگیز', this)">چالش‌برانگیز</button>
+          <button type="button" class="filter-chip" data-diff="دشوار" onclick="setDiffFilter('دشوار', this)">دشوار</button>
+        </div>
+      </div>
+
+      <!-- Active Game Arena -->
+      <section class="arena-panel" id="game-arena" aria-live="polite">
+        <div class="arena-hud">
+          <div class="hud-group">
+            <span class="badge-terracotta" id="arena-stage-badge">مرحله ۱</span>
+            <span class="badge-emerald" id="arena-type-badge">چهارگزینه‌ای</span>
+            <span class="badge-brass" id="arena-diff-badge">آسان</span>
+            <span class="field-label" id="arena-counter">پرسش ۱ از ۷</span>
+          </div>
+          <div class="hud-group">
+            <span class="timer-pill" id="arena-timer">
+              <i data-lucide="clock" width="16" height="16" aria-hidden="true"></i>
+              <span id="timer-display">۰۰:۰۰</span>
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" id="pause-timer-btn" onclick="toggleTimerPause()">
+              توقف زمان
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="hint-btn" onclick="toggleHint()">
+              <i data-lucide="lightbulb" width="16" height="16" aria-hidden="true"></i>
+              راهنمایی
+            </button>
+          </div>
+        </div>
+
+        <div id="arena-body"></div>
+
+        <div id="arena-hint" class="hint-box"></div>
+
+        <div id="arena-feedback" class="feedback-card">
+          <h3 class="feedback-title" id="feedback-title"></h3>
+          <p class="feedback-body" id="feedback-body"></p>
+          <div id="feedback-extra"></div>
+          <div class="feedback-footer">
+            <span class="badge-brass" id="feedback-source"></span>
+            <div class="hud-group">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="prevQuestion()">پرسش قبلی</button>
+              <button type="button" class="btn btn-primary btn-sm" id="next-question-btn" onclick="nextQuestion()">
+                پرسش بعدی
+                <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- WORKSPACE 2: STUDY EXPLORER (VERSES, HADITHS, CONCEPTS) -->
+    <section id="workspace-study" class="workspace-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">بانک جامع مفاهیم، آیات و احادیث درس هشتم «بازگشت»</h2>
+          <p class="section-desc">پیش از شرکت در مراحل چالش‌برانگیز یا پس از آن، متن کامل آیات، احادیث و محورهای کتاب درسی را مرور کنید.</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="filter-chip is-active" data-study="all" onclick="filterStudy('all', this)">همه بخش‌ها</button>
+          <button type="button" class="filter-chip" data-study="quran" onclick="filterStudy('quran', this)">آیات قرآن</button>
+          <button type="button" class="filter-chip" data-study="hadith" onclick="filterStudy('hadith', this)">احادیث و حکایات</button>
+          <button type="button" class="filter-chip" data-study="concept" onclick="filterStudy('concept', this)">مفاهیم کلیدی درس</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="study-grid"></div>
+    </section>
+
+    <!-- WORKSPACE 3: BADGES & LEADERBOARD -->
+    <section id="workspace-leaderboard" class="workspace-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">نشان‌های افتخار و جدول رتبه‌بندی کلاسی</h2>
+          <p class="section-desc">با پاسخ‌های دقیق، پیاپی و تکمیل مراحل، نشان‌های معنوی درس را کسب کنید و جایگاه خود را در میان هم‌کلاسی‌های نمونه ببینید.</p>
+        </div>
+      </div>
+
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <div class="section-head">
+        <div>
+          <h3 class="section-title">جدول رتبه‌بندی کلاسی (رقابت علمی درس بازگشت)</h3>
+          <p class="section-desc">رکوردهای معیار هم‌کلاسی‌های نمونه بر اساس امتیاز و دقت برای ایجاد انگیزه یادگیری نمایش داده شده و جایگاه شما به‌صورت زنده به‌روز می‌شود.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رتبه</th>
+              <th>نام دانش‌آموز</th>
+              <th>لقب علمی</th>
+              <th>امتیاز کل</th>
+              <th>چالش‌های تکمیل‌شده</th>
+              <th>دقت پاسخ‌گویی</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 4: PROGRESS REPORT & GUIDE -->
+    <section id="workspace-report" class="workspace-panel">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">گزارش پیشرفت دانش‌آموز و راهنمای آموزشی بازی</h2>
+          <p class="section-desc">تحلیل دقیق تسلط شما در هر یک از محورهای درس هشتم و گونه‌های شش‌گانه پرسش‌ها به همراه امکان دریافت کارنامه.</p>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="btn btn-emerald btn-sm" onclick="exportProgressReport()">
+            <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+            دریافت فایل کارنامه
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            شروع مجدد از صفر
+          </button>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-card">
+          <h3>تسلط بر محورهای موضوعی درس هشتم</h3>
+          <div id="stage-mastery-bars" class="essay-wrap"></div>
+        </div>
+        <div class="report-card">
+          <h3>عملکرد بر اساس گونه پرسش‌ها</h3>
+          <div id="type-mastery-bars" class="essay-wrap"></div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="concept-card">
+          <h3>راهنمای امتیازدهی و پاداش سرعت</h3>
+          <ul>
+            <li><strong>سطح آسان:</strong> ۱۰ امتیاز پایه + تا ۴ امتیاز پاداش سرعت (پاسخ زیر ۲۰ ثانیه)</li>
+            <li><strong>سطح متوسط:</strong> ۱۵ امتیاز پایه + تا ۵ امتیاز پاداش سرعت</li>
+            <li><strong>سطح چالش‌برانگیز:</strong> ۲۰ امتیاز پایه + تا ۶ امتیاز پاداش سرعت</li>
+            <li><strong>سطح دشوار:</strong> ۲۵ امتیاز پایه + تا ۸ امتیاز پاداش سرعت</li>
+            <li><strong>زنجیره پاسخ صحیح:</strong> هر پاسخ پیاپی بدون خطا، ضریب انگیزشی تا +۵ امتیاز اضافه دارد.</li>
+          </ul>
+        </article>
+        <article class="concept-card">
+          <h3>شیوه بازی در گونه‌های مختلف</h3>
+          <ul>
+            <li><strong>چهارگزینه‌ای و درست/نادرست:</strong> با دقت به ظرایف واژگانی کتاب پاسخ دهید و پس از ثبت، تحلیل تشریحی را بخوانید.</li>
+            <li><strong>جورکردنی:</strong> ابتدا روی یک کارت از ستون راست کلیک کنید و سپس همتای دقیق آن را از ستون چپ برگزینید تا پیوند برقرار شود.</li>
+            <li><strong>معمایی و آیه‌شناسی:</strong> از سرنخ‌ها و ترجمه آیات کمک بگیرید و پیام اخلاقی نهفته را استخراج کنید.</li>
+            <li><strong>تشریحی هوشمند:</strong> پاسخ خود را با نثر علمی بنویسید؛ سامانه مفاهیم کلیدی متن شما را شناسایی و با پاسخ استاندارد مقایسه می‌کند.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>منبع محتوا: کتاب درسی دین و زندگی (۳) — پایه دوازدهم رشته ادبیات و علوم انسانی، درس هشتم (بازگشت)</div>
+      <div>طراحی و تدوین آموزشی: <strong>لیلا بیگی خردمند</strong></div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+    function toFa(val) {
+      return String(val).replace(/\d/g, function (d) { return PERSIAN_DIGITS[Number(d)]; });
+    }
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = r < 10 ? `0${r}` : `${r}`;
+      return toFa(`${mm}:${ss}`);
+    }
+
+    const STAGES = [
+      {
+        id: 1,
+        title: `حقیقت توبه و انقلاب درونی`,
+        diff: `آسان`,
+        desc: `داستان بشر حافی، مفهوم انقلاب علیه خود، تفاوت استغفار قلبی و زبانی و پاکی دل با توبه`
+      },
+      {
+        id: 2,
+        title: `شناخت حیله‌های شیطان`,
+        diff: `متوسط`,
+        desc: `مقابله با ناامیدی از رحمت الهی، دام تسویف و امروز و فردا کردن، تمثیل خاربن مولوی و تکرار توبه`
+      },
+      {
+        id: 3,
+        title: `مراحل تکمیلی، حقوق و بهار توبه`,
+        diff: `چالش‌برانگیز`,
+        desc: `دوری از زمینه‌های گناه، جبران حق‌الله و حق‌الناس مادی و معنوی، توبه اجتماعی و ارزش جوانی`
+      },
+      {
+        id: 4,
+        title: `تدبر در آیات و احادیث درس`,
+        diff: `دشوار`,
+        desc: `تحلیل عمیق آیات سوره‌های زمر، فرقان، بقره، نور، شوری و آل‌عمران و پیوند آن‌ها با احادیث درس`
+      }
+    ];
+
+    const TYPE_LABELS = {
+      mcq: `چهارگزینه‌ای`,
+      tf: `درست / نادرست`,
+      match: `جورکردنی`,
+      mystery: `معمایی`,
+      quran: `مفهومی و آیه‌شناسی`,
+      essay: `تشریحی هوشمند`
+    };
+
+    const DIFF_POINTS = {
+      'آسان': 10,
+      'متوسط': 15,
+      'چالش‌برانگیز': 20,
+      'دشوار': 25
+    };
+
+    const QUESTIONS = [
+      /* ========== STAGE 1: آسان (7 items) ========== */
+      {
+        id: `q1`,
+        stage: 1,
+        type: `mcq`,
+        diff: `آسان`,
+        prompt: `در حدیث قدسی که خدای متعال به حضرت داود (ع) فرمود: «اگر آنان که از من روی گردانده‌اند می‌دانستند که چگونه انتظار آنها را می‌کشم...»، کدام حقیقت محوری درباره رابطه خدا و انسان گناهکار آشکار می‌شود؟`,
+        options: [
+          `خداوند با اشتیاق فراوان در انتظار بازگشت و توبه بندگان روی‌گردان است و محبت او بی‌کران است.`,
+          `توبه فقط برای کسانی پذیرفته می‌شود که هرگز دچار لغزش و روی‌گردانی نشده‌اند.`,
+          `انسان پس از روی‌گردانی از خدا دیگر نمی‌تواند به آرامش قلبی دست پیدا کند.`,
+          `بازگشت به سوی خدا تنها با انجام سفرهای عبادی طولانی و تحمل رنج جسمانی ممکن است.`
+        ],
+        correct: 0,
+        hint: `به تعبیر «کَیْفَ انْتِظارِی لَهُمْ وَ شَوْقِی إِلَی تَوْبَتِهِمْ» در آغاز درس دقت کنید.`,
+        explanation: `در حدیث قدسی خطاب به حضرت داود (ع) آمده است که اگر روی‌گردانان می‌دانستند خداوند چگونه انتظارشان را می‌کشد و شوق بازگشتشان را دارد، از شدت شوق جان می‌دادند. این نشانگر آغوش گشوده و اشتیاق الهی برای پذیرش توبه بندگان است.`,
+        source: `حدیث قدسی به حضرت داود (ع) — میزان‌الحکمه، آغاز درس هشتم`
+      },
+      {
+        id: `q2`,
+        stage: 1,
+        type: `mystery`,
+        diff: `آسان`,
+        clue: `سرنخ پرونده: در داستان «عبد یا آزاد؟»، زنی که در خانه باشکوه و پر از عیش و نوش خدمت می‌کرد، به مرد عابد گفت صاحب خانه «آزاد» است. مرد عابد پاسخ داد: «راست گفتی، اگر بنده بود از مولایش شرم می‌کرد و چنین نمی‌کرد!»`,
+        prompt: `این پاسخ کوتاه مرد عابد، کدام تحول درونی را در صاحب خانه (بشر حافی) رقم زد و بیانگر چه حقیقتی در مفهوم «بازگشت» است؟`,
+        options: [
+          `انسان به جای بندگی پروردگار، برده هوی و هوس شده بود و با بیداری وجدان علیه تمایلات ناپسند خود انقلاب کرد.`,
+          `ثروت و خانه باشکوه ذاتاً مانع بندگی خداست و باید تمام اموال را رها کرد.`,
+          `تنها عابدان ظاهربین حق دارند دیگران را به توبه دعوت کنند.`,
+          `آزادی انسان یعنی رهایی از هرگونه پیمان و تکلیف الهی در زندگی دنیا.`
+        ],
+        correct: 0,
+        hint: `به پیام داستان «عبد یا آزاد؟» و بخش بلافاصله بعد از آن («انقلاب علیه خود») توجه کنید.`,
+        explanation: `صاحب خانه با شنیدن این سخن منقلب شد و دریافت که گرچه خود را آزاد می‌پندارد، در حقیقت اسیر هواهای نفسانی است و بندگی مولا را فراموش کرده است؛ از این رو با انقلاب علیه خود به سوی خدا بازگشت.`,
+        source: `داستان راستان، شهید مطهری — بخش «عبد یا آزاد؟»`
+      },
+      {
+        id: `q3`,
+        stage: 1,
+        type: `tf`,
+        diff: `آسان`,
+        prompt: `اگر کسی پس از ارتکاب گناه بر زبان جمله «أَسْتَغْفِرُ اللَّهَ» را جاری سازد، حتی اگر در قلبش پشیمان نباشد و قصد انجام دوباره آن گناه را در آینده داشته باشد، توبه‌اش به صورت کامل محقق شده است.`,
+        correct: false,
+        hint: `سخن امام باقر (ع) را درباره شرط اصلی توبه به یاد بیاورید.`,
+        explanation: `نادرست است. حقیقت توبه در پشیمانی قلبی و عزم بر ترک گناه است. کسی که با زبان استغفار بگوید اما در دل پشیمان نباشد و قصد تکرار گناه را داشته باشد، توبه نکرده است؛ در حالی که اگر در دل واقعاً پشیمان شود، حتی بدون جاری کردن لفظ بر زبان، توبه انجام شده است.`,
+        source: `بخش «حقیقت توبه» — درس هشتم`
+      },
+      {
+        id: `q4`,
+        stage: 1,
+        type: `mcq`,
+        diff: `آسان`,
+        prompt: `مقصود از «انقلاب علیه خود» در آغاز مبحث توبه چیست و کدام بخش وجودی انسان علیه بخش دیگر قیام می‌کند؟`,
+        options: [
+          `قیام «خودِ عالی» (نفس لوامه) با پیروی از عقل علیه «خودِ دانی» (نفس اماره) و تمایلات ناپسند`,
+          `کناره‌گیری کامل از جامعه و مبارزه با موانع طبیعی و محیطی پیرامون انسان`,
+          `سرکوب همه نیازهای مادی و مشروع برای رسیدن به زهد و گوشه‌نشینی`,
+          `تکیه بر اراده دیگران برای اصلاح رفتار و چشم‌پوشی از مسئولیت فردی`
+        ],
+        correct: 0,
+        hint: `میان موانع بیرونی و موانع درونی تمایز بگذارید و نقش عقل و نفس لوامه را بسنجید.`,
+        explanation: `انسان در میان مخلوقات موجودی است که علاوه بر ایستادگی در برابر موانع بیرونی، می‌تواند با پیروی از عقل و بیداری نفس لوامه (خود عالی)، علیه تمایلات ناپسند و نفس اماره (خود دانی) انقلاب کند و مسیر اشتباه را تغییر دهد.`,
+        source: `بخش «انقلاب علیه خود» — درس هشتم`
+      },
+      {
+        id: `q5`,
+        stage: 1,
+        type: `quran`,
+        diff: `آسان`,
+        arabic: `اَلتَّوْبَةُ تُطَهِّرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ`,
+        translation: `توبه دل‌ها را پاک می‌کند و گناهان را می‌شوید.`,
+        verseSource: `امیرمؤمنان علی (ع) — مستدرک‌الوسائل`,
+        prompt: `با توجه به این حدیث شریف و کلام پیامبر اکرم (ص) («التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لا ذَنْبَ لَهُ»)، چرا توبه را در معارف اسلامی «پیرایش» یا «تخلیه» نیز می‌نامند؟`,
+        options: [
+          `زیرا گناه آلودگی روح است و توبه با زدودن و خارج کردن این آلودگی‌ها از قلب، جان انسان را پاکیزه و آماده رشد معنوی می‌کند.`,
+          `زیرا توبه تنها ظاهر اعمال اجتماعی را بدون تغییر در باطن قلب آراسته می‌سازد.`,
+          `زیرا توبه‌کننده باید همه خاطرات گذشته و تجربه‌های زندگی خود را از ذهن تخلیه کند.`,
+          `زیرا توبه فقط جایگزین عبادت‌های واجب می‌شود و نیازی به عمل صالح ندارد.`
+        ],
+        correct: 0,
+        hint: `در بخش «توبه و پاکی»، تشبیه گناه به آلودگی و عمل توبه به شست‌وشوی دل مطرح شده است.`,
+        explanation: `گناه آلودگی جان و دل است و توبه پاک شدن از این آلودگی‌ها، خارج کردن آن‌ها از قلب و شست‌وشوی درون است؛ به همین دلیل به آن «پیرایش» یا «تخلیه» می‌گویند و فرد توبه‌کار همچون کسی است که هیچ گناهی انجام نداده است.`,
+        source: `بخش «توبه و پاکی» — درس هشتم`
+      },
+      {
+        id: `q6`,
+        stage: 1,
+        type: `match`,
+        diff: `آسان`,
+        prompt: `هر یک از مفاهیم ستون راست را به تعریف یا مصداق دقیق آن در ستون چپ متصل کنید:`,
+        pairs: [
+          { left: `معنای لغوی توبه`, right: `بازگشت` },
+          { left: `معنای اصطلاحی توبه`, right: `بازگشت از گناه به سوی خدا و قرار گرفتن در دامن عفو او` },
+          { left: `پیرایش یا تخلیه`, right: `خارج کردن آلودگی گناهان از قلب و شست‌وشوی آن` },
+          { left: `کافی بودن پشیمانی (حدیث امام باقر ع)`, right: `ندامت قلبی همراه با تصمیم بر تکرار نکردن گناه` }
+        ],
+        hint: `تفاوت تعریف لغوی و اصطلاحی و نیز نتیجه شست‌وشوی قلب را در نظر بگیرید.`,
+        explanation: `در ادبیات دینی، توبه در لغت به معنای بازگشت و در اصطلاح بازگشت از گناه به سوی عفو و غفران الهی است. شست‌وشوی دل از آلودگی گناه «پیرایش یا تخلیه» نام دارد و طبق حدیث امام باقر (ع)، پشیمانی واقعی قلبی رکن اصلی توبه است.`,
+        source: `بخش «حقیقت توبه» و «توبه و پاکی»`
+      },
+      {
+        id: `q7`,
+        stage: 1,
+        type: `essay`,
+        diff: `آسان`,
+        prompt: `با الهام از داستان «عبد یا آزاد؟» و مفهوم «انقلاب علیه خود»، در چند سطر توضیح دهید چرا انسان برای رهایی از گناه نیازمند پیروی از عقل و بیداری وجدان است و منظور از دو «خود» در وجود انسان چیست؟`,
+        keywords: [`عقل`, `نفس`, `پشیمانی`, `هوس`, `تمایلات`, `انقلاب`, `لوامه`, `اماره`],
+        modelAnswer: `انسان علاوه بر موانع بیرونی، با موانع درونی و تمایلات نفسانی نیز روبه‌روست. اگر از عقل و فطرت خود (خودِ عالی / نفس لوامه) پیروی نکند، اسیر «خودِ دانی» (نفس اماره) و هوی و هوس می‌شود. «انقلاب علیه خود» یعنی بیدار شدن وجدان و قیام خودِ عالی به فرمان عقل علیه تمایلات ناپسند که با پشیمانی صادقانه و تصمیم بازگشت به بندگی خدا، همچون تحول درونی بشر حافی، آغاز می‌شود.`,
+        hint: `از کلیدواژه‌های عقل، نفس اماره/لوامه، تمایلات ناپسند و پشیمانی در پاسخ خود استفاده کنید.`,
+        explanation: `در تحلیل این پرسش، پیوند میان پیروی از عقل، غلبه خودِ عالی بر خودِ دانی و آغاز حرکت توبه اهمیت محوری دارد.`,
+        source: `بخش «عبد یا آزاد؟» و «انقلاب علیه خود»`
+      },
+
+      /* ========== STAGE 2: متوسط (7 items) ========== */
+      {
+        id: `q8`,
+        stage: 2,
+        type: `mcq`,
+        diff: `متوسط`,
+        prompt: `شیطان در حیله «ناامید کردن از رحمت الهی»، پیش و پس از ارتکاب گناه از چه دو ترفند متضادی بهره می‌برد؟`,
+        options: [
+          `پیش از گناه با وعده «گناه کن و بعد توبه کن» فرد را می‌کشاند، و پس از گناه با تلقین سیاهی پرونده و «آب که از سر گذشت...» مأیوسش می‌کند.`,
+          `پیش از گناه فرد را به توبه فوری تشویق می‌کند و پس از گناه او را به تسویف می‌کشاند.`,
+          `ابتدا انسان را از عذاب قبر می‌ترساند و سپس او را به ترک عبادت‌های مستحبی وامی‌دارد.`,
+          `ابتدا اهمیت حق‌الناس را کوچک نشان می‌دهد و سپس فرد را به انزوا و گوشه‌گیری سوق می‌دهد.`
+        ],
+        correct: 0,
+        hint: `به فریب دو مرحله‌ای شیطان در بند اول بخش «حیله‌های شیطان» توجه کنید.`,
+        explanation: `شیطان ابتدا با شعار «گناه کن و بعد توبه کن!» انسان را به دام گناه می‌اندازد و هنگامی که آلوده شد، با این تلقین که «آب که از سر گذشت چه یک وجب، چه صد وجب» و پرونده‌ات بسیار سیاه است، او را از رحمت بی‌پایان خداوند ناامید می‌سازد.`,
+        source: `بخش «حیله‌های شیطان — ناامید کردن از رحمت الهی»`
+      },
+      {
+        id: `q9`,
+        stage: 2,
+        type: `tf`,
+        diff: `متوسط`,
+        prompt: `اگر کسی پس از توبه واقعی دوباره لغزید و توبه‌اش را شکست، تکرار دوباره توبه نه‌تنها بی‌فایده و موجب دوری از خداست، بلکه نباید قبل از اطمینان کامل از ترک همیشگی گناه به سوی خدا بازگردد.`,
+        correct: false,
+        hint: `گفت‌وگوی محمدبن مسلم با امام باقر (ع) و تعبیر «التَّوَّابِین» در قرآن را مرور کنید.`,
+        explanation: `نادرست است. بر اساس آیه ۲۲۲ سوره بقره، خداوند کسانی را که بسیار توبه می‌کنند («التَّوَّابِین») دوست دارد. هرگاه مؤمن با پشیمانی واقعی به سوی خدا بازگردد، خداوند نیز با بخشش به سوی او بازمی‌گردد؛ زیرا همین پشیمانی سریع نشانه زنده بودن قلب و پیوند آن با خداست.`,
+        source: `نکته پنجم بخش «توبه و پاکی» و روایت محمدبن مسلم`
+      },
+      {
+        id: `q10`,
+        stage: 2,
+        type: `mystery`,
+        diff: `متوسط`,
+        clue: `ابیات مثنوی مولوی: «تو که می‌گویی که فردا، این بدان / که به هر روزی که می‌آید زمان // آن درختِ بد جوان‌تر می‌شود / وین کَننده پیر و مضطر می‌شود»`,
+        prompt: `در این تمثیل حکیمانه درباره حیله «تسویف»، چرا به تأخیر انداختن توبه خطرناک توصیف شده است؟`,
+        options: [
+          `زیرا با گذر زمان، ریشه عادت به گناه قوی‌تر و محکم‌تر می‌شود و در مقابل، توان و اراده انسان برای کندن آن سست‌تر و ناتوان‌تر می‌گردد.`,
+          `زیرا خداوند تنها در یک نوبت مشخص در سال، درهای توبه را به روی گناهکاران می‌گشاید.`,
+          `زیرا کاشتن درخت در مسیر دیگران از نظر شرعی بدون جبران خسارت قابل بخشش نیست.`,
+          `زیرا انسان در دوره سالمندی بیشتر از دوران جوانی به دنبال لهو و لعب ظاهری است.`
+        ],
+        correct: 0,
+        hint: `نسبت میان «جوان‌تر شدن درختِ بد» و «پیر و مضطر شدن کَننده» را در ذهن مجسم کنید.`,
+        explanation: `تمثیل خاربن مولوی دقیقاً مکانیزم «تسویف» (امروز و فردا کردن) را شرح می‌دهد: هر روز که توبه به فردا موکول شود، ریشه‌های گناه و عادت به آن در روح انسان جوان‌تر و استوارتر می‌شود، اما عزم و توان انسان برای ریشه‌کن کردن آن فرسوده‌تر می‌گردد.`,
+        source: `بخش «حیله‌های شیطان — تسویف» (مثنوی معنوی)`
+      },
+      {
+        id: `q11`,
+        stage: 2,
+        type: `mcq`,
+        diff: `متوسط`,
+        prompt: `واژه «تسویف» از چه ریشه‌ای گرفته شده است و شیطان این دام را بیشتر برای گمراه ساختن کدام گروه از افراد جامعه به کار می‌گیرد؟`,
+        options: [
+          `از ریشه «سَوْفَ» به معنای امروز و فردا کردن و به تأخیر انداختن؛ بیشتر برای گمراه کردن جوانان`,
+          `از ریشه «سَفَه» به معنای نادانی در معامله؛ بیشتر برای گمراه کردن سالمندان`,
+          `از ریشه «خَوْف» به معنای ترس بی‌جا از آینده؛ بیشتر برای گمراه کردن عابدان`,
+          `از ریشه «وَسْوَسَه» به معنای تردید در اعتقادات؛ بیشتر برای گمراه کردن کودکان`
+        ],
+        correct: 0,
+        hint: `شیطان به فرد می‌گوید: «تو هنوز فرصت داری و در آینده می‌توانی توبه کنی».`,
+        explanation: `«تسویف» از ریشه «سَوْفَ» (به معنای به‌زودی) و به معنای کار امروز را به فردا انداختن است. شیطان با القای اینکه «تو هنوز جوانی و فرصت توبه داری»، جوان را به گناه عادت می‌دهد تا جایی که ممکن است دیگر میل و توفیق توبه در او خاموش شود.`,
+        source: `بخش «حیله‌های شیطان — به تأخیر انداختن توبه»`
+      },
+      {
+        id: `q12`,
+        stage: 2,
+        type: `quran`,
+        diff: `متوسط`,
+        arabic: `وَ هُوَ الَّذِی يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ وَ يَعْفُو عَنِ السَّيِّئَاتِ وَ يَعْلَمُ مَا تَفْعَلُونَ`,
+        translation: `اوست که توبه بندگانش را می‌پذیرد و گناهان را می‌بخشد و می‌داند که چه می‌کنید.`,
+        verseSource: `سوره شوری، آیه ۲۵ (قرائت‌شده در روایت امام باقر ع)`,
+        prompt: `امام باقر (ع) در پاسخ به پرسش مکرر محمدبن مسلم درباره شکستن توبه و بازگشت دوباره، این آیه را خواندند و در پایان چه تذکر مهمی به او دادند؟`,
+        options: [
+          `فرمودند: «مراقب باش مؤمنین را از رحمت خدا مأیوس نکنی!» و تاکید کردند این امتیاز برای اهل ایمان است.`,
+          `فرمودند: «توبه پس از سه بار شکستن پیمان، نیازمند کفاره مالی سنگین است.»`,
+          `فرمودند: «در صورت تکرار گناه، آمرزش به قیامت موکول می‌شود و در دنیا پذیرفته نمی‌گردد.»`,
+          `فرمودند: «گناهان تنها زمانی بخشیده می‌شوند که دیگران از توبه تو آگاه شوند.»`
+        ],
+        correct: 0,
+        hint: `به جمله پایانی روایت «نمونه» در کتاب درسی توجه کنید.`,
+        explanation: `محمدبن مسلم چند بار پرسید اگر مؤمنی توبه کند و دوباره به گناه برگردد و باز توبه کند چه می‌شود؟ امام فرمودند هر وقت مؤمن با استغفار و توبه به سوی خدا بازگردد، خدا هم با بخشش به سوی او بازمی‌گردد و با خواندن آیه ۲۵ سوره شوری هشدار دادند: «مراقب باش مؤمنین را از رحمت خدا مأیوس نکنی!»`,
+        source: `کافی، کلینی — بخش «نمونه» در درس هشتم`
+      },
+      {
+        id: `q13`,
+        stage: 2,
+        type: `match`,
+        diff: `متوسط`,
+        prompt: `هر یک از جملات فریبنده شیطان یا پاسخ‌های ایمانی ستون راست را به عنوان مناسب آن در ستون چپ پیوند دهید:`,
+        pairs: [
+          { left: `فریب پیش از گناه`, right: `گناه کن و بعداً توبه می‌کنی!` },
+          { left: `حیله ناامیدی و قنوط`, right: `آب که از سر گذشت، چه یک وجب چه صد وجب!` },
+          { left: `حیله تسویف`, right: `هنوز جوانی و فرصت توبه داری؛ به زودی برمی‌گردی` },
+          { left: `پاسخ امیدبخش در ادبیات عرفانی`, right: `این درگه ما درگه نومیدی نیست / صد بار اگر توبه شکستی بازآ` }
+        ],
+        hint: `دو حیله اصلی شیطان (ناامیدی و تسویف) را از مقدمه و پاسخ عرفانی آن تفکیک کنید.`,
+        explanation: `شیطان با فریب اولیه به گناه می‌کشاند، سپس با ترفند ناامیدی یا تسویف مانع توبه می‌شود؛ اما در مکتب توحیدی، درگاه الهی همواره درگاه امید است.`,
+        source: `بخش «حیله‌های شیطان» — درس هشتم`
+      },
+      {
+        id: `q14`,
+        stage: 2,
+        type: `essay`,
+        diff: `متوسط`,
+        prompt: `عبارت «درِ توبه همیشه باز است، اما توفیق توبه همواره میسّر نیست» چه ارتباطی با حیله «تسویف» و عادت به گناه دارد؟ توضیح دهید.`,
+        keywords: [`توفیق`, `عادت`, `میل`, `پشیمانی`, `تسویف`, `روح`, `قلب`, `خاموش`],
+        modelAnswer: `گرچه رحمت خدا و درِ توبه تا پیش از مرگ همیشه باز است، اما اگر انسان به دام «تسویف» بیفتد و توبه را به تأخیر بیندازد، گناه کم‌کم به عادت تبدیل شده و بر روح و قلب او غلبه می‌کند. در آن صورت ممکن است میل به توبه و حس پشیمانی در دل او خاموش شود و دیگر توفیق توبه واقعی را به دست نیاورد.`,
+        hint: `تفاوت «رحمت باز خداوند» و «آمادگی قلبی انسان برای پشیمانی» را روشن کنید.`,
+        explanation: `باز بودن درِ توبه از جانب خدا قطعی است، ولی لازمه ورود از آن در، پشیمانی قلبی است که با غوطه‌ور شدن در گناه و تسویف ممکن است از دست برود.`,
+        source: `بخش «توبه و پاکی» و «حیله‌های شیطان»`
+      },
+
+      /* ========== STAGE 3: چالش‌برانگیز (7 items) ========== */
+      {
+        id: `q15`,
+        stage: 3,
+        type: `mcq`,
+        diff: `چالش‌برانگیز`,
+        prompt: `در «مراحل تکمیلی توبه»، برای آنکه حالت پشیمانی قلبی به ترک پایدار گناه بینجامد، شخص توبه‌کننده در گام اول چه اقدام عملی باید انجام دهد؟`,
+        options: [
+          `دوری کردن از افراد، مکان‌ها و موقعیت‌هایی (مانند برخی گروه‌های فضای مجازی، فیلم‌ها و بازی‌های نامناسب) که زمینه‌ساز گناه هستند.`,
+          `فقط خواندن کتاب‌های اخلاقی بدون تغییر در محیط ارتباطی و فضای مجازی خود`,
+          `تلاش برای روبه‌رو شدن مداوم با زمینه‌های گناه جهت سنجش قدرت اراده خویش`,
+          `بیان کردن گناهان پنهان خود برای دوستان جهت ایجاد فشار روانی بر خویشتن`
+        ],
+        correct: 0,
+        hint: `به پاورقی و بند اول بخش «مراحل تکمیلی توبه» درباره معنای «موقعیت‌ها» رجوع کنید.`,
+        explanation: `توبه‌کننده واقعی گرچه ممکن است همچنان با وسوسه روبه‌رو شود، در عمل از افراد، مکان‌ها و موقعیت‌هایی که تحریک‌کننده و زمینه‌ساز گناه هستند (از جمله فضاهای مجازی و رسانه‌های نامناسب) فاصله می‌گیرد تا به گناه بازنگردد.`,
+        source: `بخش «مراحل تکمیلی توبه — تلاش در جهت دور شدن از گناه»`
+      },
+      {
+        id: `q16`,
+        stage: 3,
+        type: `tf`,
+        diff: `چالش‌برانگیز`,
+        prompt: `اگر فردی با راه‌اندازی یک شبکه یا صفحه گمراه‌کننده در فضای مجازی یا با رفتار ناپسند خود باعث بدبینی دیگران به دین شود، چون خسارت مالی مستقیمی به کسی نزده، فقط در حوزه حق‌الله گناه کرده و حق‌الناسی بر گردن او نیست.`,
+        correct: false,
+        hint: `در درس هشتم، جایگاه «حقوق معنوی مردم» در مقایسه با حقوق مادی چگونه ارزیابی شده است؟`,
+        explanation: `نادرست است. حقوق معنوی انسان‌ها بسیار مهم‌تر از حقوق مادی آنان است. ریختن آبرو با دروغ، غیبت و تهمت، شکستن قلب پدر و مادر، گسترش فساد با کتاب یا فضای مجازی گمراه‌کننده و بدبین کردن مردم به دین، همگی تضییع حقوق معنوی مردم (حق‌الناس) است و توبه‌کننده موظف به جبران آن‌هاست.`,
+        source: `بخش «جبران حقوق الهی و حقوق مردم» — درس هشتم`
+      },
+      {
+        id: `q17`,
+        stage: 3,
+        type: `mystery`,
+        diff: `چالش‌برانگیز`,
+        clue: `پرونده حقوقی: فردی در گذشته بخشی از حقوق دیگران را ضایع کرده است و اکنون پس از توبه، قصد جبران دارد؛ اما پس از جست‌وجوی فراوان، متوجه می‌شود که به صاحبان آن حق هیچ دسترسی ندارد.`,
+        prompt: `بر اساس دستورالعمل دقیق کتاب درسی، این شخص برای ادای حق‌الناس و تکمیل توبه خود چه راهکاری باید در پیش بگیرد؟`,
+        options: [
+          `به نیابت از صاحبان حق صدقه بدهد و برای آنان دعای خیر و طلب آمرزش نماید.`,
+          `چون دسترسی ندارد، تکلیف جبران به کلی از عهده او ساقط می‌شود و کاری لازم نیست.`,
+          `فقط در دل از خداوند طلب بخشش کند و مبلغی را برای مصارف شخصی خود کنار بگذارد.`,
+          `صبر کند تا در روز قیامت بدون اقدام جبرانی در دنیا به حساب آن رسیدگی شود.`
+        ],
+        correct: 0,
+        hint: `راهکار جایگزین در صورت عدم دسترسی به صاحبان حق در منبع «محجة‌البیضاء» را به یاد آورید.`,
+        explanation: `توبه‌کننده موظف است در حد توان حقوق مادی و معنوی مردم را ادا کند و رضایت صاحبان حق را به دست آورد؛ اما اگر به آنان دسترسی ندارد، باید به نیابت از آنان صدقه بدهد و برایشان دعای خیر و طلب آمرزش نماید.`,
+        source: `بخش «جبران حقوق مردم» — به نقل از محجة‌البیضاء`
+      },
+      {
+        id: `q18`,
+        stage: 3,
+        type: `mcq`,
+        diff: `چالش‌برانگیز`,
+        prompt: `در مبحث «جبران حقوق الهی»، اگر شخص توبه‌کار برای قضای نمازها و روزه‌های ترک‌شده خود تلاش واقعی کند، اما به دلیل کثرت کوتاهی‌های گذشته نتواند همه آن‌ها را تا پایان عمر به جا آورد، وضعیت او چیست؟`,
+        options: [
+          `خداوند نسبت به بندگان مهربان است و با مشاهده تلاش واقعی او، بقیه موارد را خود جبران نموده و او را عفو می‌کند.`,
+          `توبه او تا زمان قضای آخرین نماز معوقه در برزخ متوقف می‌ماند.`,
+          `نماز و روزه قضا تنها با پرداخت جریمه مالی بدون نیاز به تلاش برای قضا کردن جبران می‌شود.`,
+          `از ابتدا نیازی به قضای عبادات ترک‌شده نیست و همان پشیمانی برای کل حق‌الله کافی است.`
+        ],
+        correct: 0,
+        hint: `به لطف و مهربانی خداوند نسبت به توبه‌کار تلاشگر در بخش «جبران حقوق الهی» توجه کنید.`,
+        explanation: `مهم‌ترین حق خدا، حق اطاعت و بندگی است و توبه‌کننده باید بکوشد نمازها و روزه‌های از دست‌رفته را به‌تدریج قضا کند؛ با این حال اگر تلاش صادقانه خود را انجام دهد و نتواند همه را به اتمام برساند، خداوند بقیه را خود جبران و عفو می‌فرماید.`,
+        source: `بخش «جبران حقوق الهی و حقوق مردم»`
+      },
+      {
+        id: `q19`,
+        stage: 3,
+        type: `match`,
+        diff: `چالش‌برانگیز`,
+        prompt: `هر یک از موارد ستون راست را به نوع حق یا سطح توبه متناسب با آن در ستون چپ متصل کنید:`,
+        pairs: [
+          { left: `حق‌الله (حق اطاعت و بندگی)`, right: `قضای نمازها و روزه‌های از دست رفته به تدریج` },
+          { left: `حق‌الناس معنوی خانوادگی`, right: `جبران شکستن قلب پدر یا مادر بر اثر بی‌حرمتی` },
+          { left: `حق‌الناس معنوی عمومی`, right: `جبران بدبین کردن دیگران به دین یا شبکه مجازی گمراه‌کننده` },
+          { left: `توبه اجتماعی`, right: `اصلاح انحرافاتی چون رباخواری، رشوه، ظلم‌پذیری و بی‌عفتی` }
+        ],
+        hint: `تفاوت میان حق خدا، حق معنوی در خانواده/جامعه و اصلاح انحراف کلان اجتماعی را بسنجید.`,
+        explanation: `توبه علاوه بر بُعد فردی (حق‌الله و حق‌الناس مادی و معنوی)، بُعد اجتماعی نیز دارد تا انحرافاتی مانند رباخواری، رشوه‌گیری، بی‌توجهی به عفاف، ظلم کردن و ظلم‌پذیری در همان مراحل ابتدایی اصلاح شوند.`,
+        source: `بخش‌های «جبران حقوق» و «توبه اجتماعی»`
+      },
+      {
+        id: `q20`,
+        stage: 3,
+        type: `mcq`,
+        diff: `چالش‌برانگیز`,
+        prompt: `چرا از دوران جوانی به عنوان «بهار توبه» یاد شده است و در مقابل، موانع توبه در دوران پیری کدام‌اند؟`,
+        options: [
+          `در جوانی بار گناهان کمتر، تیرگی قلب اندک‌تر و شرایط سهل‌تر است؛ اما در پیری حرص، طمع، حبّ جاه و مال و طول آرزو بیشتر می‌شود و تضمینی برای رسیدن به پیری نیست.`,
+          `در جوانی تکالیف دینی سبک‌تر است و در پیری حافظه برای خواندن دعاهای توبه ضعیف می‌شود.`,
+          `در جوانی گناهان تنها در پرونده فردی ثبت می‌شوند و در پیری وارد پرونده اجتماعی می‌گردند.`,
+          `زیرا تنها جوانان توانایی هجرت و انجام اعمال عبادی سنگین در مساجد را دارند.`
+        ],
+        correct: 0,
+        hint: `عوامل روحی دوران پیری (حرص، طمع، حب جاه و مال، طول آرزو) و مسئله اجل را بررسی کنید.`,
+        explanation: `بهار توبه ایام جوانی است؛ زیرا تیرگی درون کمتر و شرایط بازگشت آسان‌تر است. در پیری رذایلی چون حرص، طمع، حبّ جاه و مال و طول آرزو شدت می‌گیرد و افزون بر این، هیچ کس نمی‌داند که اجل به او تا پیری مهلت می‌دهد یا خیر.`,
+        source: `بخش «تا چه زمانی برای توبه کردن مهلت داریم؟»`
+      },
+      {
+        id: `q21`,
+        stage: 3,
+        type: `essay`,
+        diff: `چالش‌برانگیز`,
+        prompt: `با توجه به اهمیت «حق‌الناس معنوی» و مفهوم «توبه اجتماعی»، اگر فردی با رفتار ناپسند یا فعالیت نادرست در فضای مجازی به دیگران آسیب رسانده باشد و همچنین جامعه دچار انحرافاتی چون ظلم‌پذیری یا ربا شده باشد، چه گام‌هایی برای جبران و اصلاح لازم است؟`,
+        keywords: [`حق‌الناس`, `معنوی`, `رضایت`, `فضای مجازی`, `توبه اجتماعی`, `اصلاح`, `ربا`, `ظلم`, `عفاف`],
+        modelAnswer: `در بُعد فردی، شخص باید ضمن حذف و توقف محتوای گمراه‌کننده، در حد توان آسیب‌های معنوی (مانند بدبینی به دین یا آبروریزی) را جبران کرده و رضایت صاحبان حق را جلب کند یا به نیابتشان صدقه و دعای خیر نماید. در بُعد اجتماعی نیز جامعه باید با «توبه اجتماعی» و خیرخواهی همگانی در مراحل ابتدایی، انحرافاتی چون رباخواری، رشوه، بی‌توجهی به عفاف، ظلم کردن و ظلم‌پذیری را اصلاح کند و به مسیر توحید و اطاعت الهی بازگردد.`,
+        hint: `به هر دو محور «جبران حق معنوی در فضای مجازی» و «اصلاح انحرافات اجتماعی در مراحل ابتدایی» بپردازید.`,
+        explanation: `پیوند میان مسئولیت فردی توبه‌کار در قبال حقوق معنوی مردم و مسئولیت همگانی جامعه برای اصلاح انحرافات اجتماعی، از نکات عمیق درس هشتم است.`,
+        source: `بخش‌های «حقوق معنوی» و «توبه اجتماعی»`
+      },
+
+      /* ========== STAGE 4: دشوار (7 items) ========== */
+      {
+        id: `q22`,
+        stage: 4,
+        type: `quran`,
+        diff: `دشوار`,
+        arabic: `قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ`,
+        translation: `بگو ای بندگان من که بسیار به خود ستم روا داشته‌اید، از رحمت الهی ناامید نشوید، همانا خداوند همه گناهان را می‌آمرزد؛ زیرا او آمرزنده مهربان است.`,
+        verseSource: `سوره زمر، آیه ۵۳`,
+        prompt: `بر پایه این آیه شریفه، کدام دو پیام بنیادین درباره گستره آمرزش الهی و شیوه برخورد خداوند با گناهکاران برداشت می‌شود؟`,
+        options: [
+          `حتی بزرگ‌ترین گناهان و شرک با توبه واقعی آمرزیده می‌شوند و خداوند با خطاب محبت‌آمیز «ای بندگان من» رابطه بندگی آنان را به رسمیت می‌شناسد.`,
+          `فقط کسانی که به دیگران ستم کرده‌اند آمرزیده می‌شوند و ستم به نفس خود بدون بخشش است.`,
+          `ناامیدی از رحمت خدا تنها برای مشرکان ممنوع است و مومنان مشمول این خطاب نیستند.`,
+          `آمرزش همه گناهان بدون نیاز به پشیمانی و بازگشت، به صورت خودکار انجام می‌شود.`
+        ],
+        correct: 0,
+        hint: `به نکته اول بخش «توبه و پاکی» و واژه‌های «یَا عِبَادِی» و «جَمِيعًا» دقت کنید.`,
+        explanation: `در نکته اول «توبه و پاکی» آمده است که با توبه، همه گناهان حتی شرک نیز آمرزیده می‌شود («يَغْفِرُ الذُّنُوبَ جَمِيعًا») و خداوند حتی بندگانی را که بسیار به خود ستم کرده‌اند با نهایت لطف «یَا عِبَادِی (بندگان من)» صدا می‌زند تا امید به بازگشت در دلشان زنده بماند.`,
+        source: `سوره زمر، آیه ۵۳ — نکته اول بخش «توبه و پاکی»`
+      },
+      {
+        id: `q23`,
+        stage: 4,
+        type: `quran`,
+        diff: `دشوار`,
+        arabic: `إِلَّا مَن تَابَ وَآمَنَ وَعَمِلَ عَمَلًا صَالِحًا فَأُولَٰئِكَ يُبَدِّلُ اللَّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ ۗ وَكَانَ اللَّهُ غَفُورًا رَّحِيمًا`,
+        translation: `مگر کسی که بازگردد و ایمان آورد و عمل صالح انجام دهد، که خداوند گناهان آنان را به حسنات تبدیل می‌کند زیرا خداوند آمرزنده و مهربان است.`,
+        verseSource: `سوره فرقان، آیه ۷۰`,
+        prompt: `بر اساس این آیه و نکته دوم بخش «توبه و پاکی»، تبدیل شدن گناهان (سیئات) به نیکی‌ها (حسنات) منوط به تحقق هم‌زمان چه عواملی است؟`,
+        options: [
+          `توبه واقعی همراه با ایمان آوردن و انجام عمل صالح در ادامه مسیر زندگی`,
+          `توبه زبانی در اواخر عمر بدون فرصت انجام عمل صالح`,
+          `تغییر محیط زندگی به تنهایی بدون نیاز به ایمان قلبی`,
+          `انجام اعمال مستحبی پیش از پشیمانی از گناهان گذشته`
+        ],
+        correct: 0,
+        hint: `سه فعل شرطی در ابتدای آیه (تَابَ، آمَنَ، عَمِلَ عَمَلًا صَالِحًا) را در نظر بگیرید.`,
+        explanation: `توبه نه‌تنها آلودگی گناه را پاک می‌کند، بلکه اگر «ایمان» و «عمل صالح» نیز به دنبال آن بیاید، خداوند بر اساس وعده آیه ۷۰ سوره فرقان، سیئات گذشته آنان را به حسنات تبدیل می‌فرماید.`,
+        source: `سوره فرقان، آیه ۷۰ — نکته دوم بخش «توبه و پاکی»`
+      },
+      {
+        id: `q24`,
+        stage: 4,
+        type: `mcq`,
+        diff: `دشوار`,
+        prompt: `در آیه ۱۳۵ سوره آل‌عمران که در بخش قرائت درس آمده است: «وَ الَّذِینَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ...»، خداوند چه شاخصه‌ای را در پایان برای متقین و توبه‌کنندگان راستین شرط کرده است؟`,
+        options: [
+          `بر گناهی که مرتکب شده‌اند، با آنکه می‌دانند گناه است، پافشاری و اصرار نمی‌ورزند («وَ لَمْ يُصِرُّوا عَلَىٰ مَا فَعَلُوا وَ هُمْ يَعْلَمُونَ»).`,
+          `در تمام عمر حتی یک بار هم دچار لغزش و ستم به نفس نمی‌شوند.`,
+          `پس از استغفار، دیگر نیازی به انفاق در حال وسعت و تنگدستی ندارند.`,
+          `گناه خود را نزد بزرگان قوم اعتراف می‌کنند تا مشمول پاداش بهشت شوند.`
+        ],
+        correct: 0,
+        hint: `ترجمه آیه ۱۳۵ سوره آل‌عمران را در بخش قرائت ابتدای درس مرور کنید.`,
+        explanation: `پرهیزکاران کسانی هستند که اگر گناه زشتی مرتکب شدند یا به خود ستم کردند، فوراً خدا را یاد کرده و آمرزش می‌خواهند و مهم‌تر آنکه آگاهانه بر آن گناه پافشاری و اصرار نمی‌ورزند؛ پاداش آنان آمرزش و باغ‌های جاودان بهشت است.`,
+        source: `سوره آل‌عمران، آیات ۱۳۵ و ۱۳۶ — قرائت درس هشتم`
+      },
+      {
+        id: `q25`,
+        stage: 4,
+        type: `tf`,
+        diff: `دشوار`,
+        prompt: `آیه ۲۱ سوره نور («يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ...») در مبحث مراحل تکمیلی توبه بیانگر آن است که حتی پیروی از قدم‌ها و زمینه‌های آغازین شیطان نیز انسان را به زشتی و ناپسندی فرمان می‌دهد.`,
+        correct: true,
+        hint: `عبارت «خُطُوَاتِ الشَّيْطَانِ» به معنای گام‌های تدریجی شیطان است.`,
+        explanation: `درست است. این آیه پشتوانه قرآنی مرحله اول «مراحل تکمیلی توبه» است؛ یعنی شخص توبه‌کار برای دوری از گناه باید از همان گام‌ها، بسترها، افراد، مکان‌ها و موقعیت‌های زمینه‌ساز گناه دوری کند تا به فحشا و منکر کشیده نشود.`,
+        source: `سوره نور، آیه ۲۱ — بخش «مراحل تکمیلی توبه»`
+      },
+      {
+        id: `q26`,
+        stage: 4,
+        type: `match`,
+        diff: `دشوار`,
+        prompt: `هر آیه شریفه از درس هشتم را به نام سوره و پیام دقیق آن متصل کنید:`,
+        pairs: [
+          { left: `لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا`, right: `زمر ۵۳: آمرزش همه گناهان حتی شرک با توبه` },
+          { left: `إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ`, right: `بقره ۲۲۲: محبوبیت تکرار توبه واقعی و پاکیزگان` },
+          { left: `يُبَدِّلُ اللَّهُ سَيِّئَاتِهِمْ حَسَنَاتٍ`, right: `فرقان ۷۰: تبدیل گناه به نیکی با ایمان و عمل صالح` },
+          { left: `لَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ`, right: `نور ۲۱: لزوم دوری از بسترها و گام‌های زمینه‌ساز گناه` }
+        ],
+        hint: `به کلیدواژه‌های عربی هر آیه (لا تقنطوا، التوابین، یبدل، خطوات) توجه کنید.`,
+        explanation: `این چهار آیه ستون‌های قرآنی درس «بازگشت» را می‌سازند: زمر ۵۳ (امید و فراگیری آمرزش)، بقره ۲۲۲ (ارزش تکرار توبه واقعی)، فرقان ۷۰ (ارتقا از سیئات به حسنات) و نور ۲۱ (پرهیز از زمینه‌های گناه).`,
+        source: `آیات محوری درس هشتم`
+      },
+      {
+        id: `q27`,
+        stage: 4,
+        type: `mystery`,
+        diff: `دشوار`,
+        clue: `شبهه تحلیلی: فردی با استناد به آیه ۲۲۲ سوره بقره («خداوند بسیار توبه‌کنندگان را دوست دارد») و پذیرفته شدن توبه پیش از مرگ، تصمیم می‌گیرد پنجاه سال به گناه ادامه دهد و در لحظات پایانی عمر با گفتن کلمه استغفار توبه کند!`,
+        prompt: `با ترکیب آموزه‌های بخش «تا چه زمانی مهلت داریم؟» و آیه ۱۳۵ آل‌عمران، تناقض بنیادین این استدلال چیست؟`,
+        options: [
+          `مکر و فریبکاری آگاهانه با خدا همراه با اصرار بر گناه، اصلاً توبه نیست؛ افزون بر این، اجل ممکن است در جوانی برسد و در حال غوطه‌وری در گناه، توفیق پشیمانی قلبی حاصل نمی‌شود.`,
+          `توبه در آیه ۲۲۲ بقره فقط شامل حال پیامبران بوده و سایر مردم در پیری آمرزیده می‌شوند.`,
+          `در لحظات پایانی عمر تنها گناهان حق‌الله بخشیده می‌شوند و حق‌الناس حتی در جوانی جبران‌ناپذیر است.`,
+          `خواندن استغفار با زبان در هنگام مرگ به شرط داشتن شاهد، جایگزین پشیمانی قلبی می‌شود.`
+        ],
+        correct: 0,
+        hint: `تاکید متن درس بر «توبه لفظ نیست، اقدام به توبه زحمت دارد» و «احتمال نرسیدن به پیری» را به یاد آورید.`,
+        explanation: `این تصور یک خیال خام و فریب شیطانی است؛ زیرا توبه صرفاً لفظ استغفار نیست، بلکه پشیمانی قلبی و تلاش عملی است که پس از سال‌ها اصرار بر گناه بسیار دشوار می‌شود و هیچ تضمینی نیست که اجل تا پیری مهلت دهد.`,
+        source: `بخش «تا چه زمانی برای توبه کردن مهلت داریم؟» و آیه ۱۳۵ آل‌عمران`
+      },
+      {
+        id: `q28`,
+        stage: 4,
+        type: `essay`,
+        diff: `دشوار`,
+        prompt: `پیوند میان سه ضلع «توبه فردی و پشیمانی»، «جبران حقوق الهی و حق‌الناس» و «توبه اجتماعی» را با استناد به آیات سوره آل‌عمران (آیات ۱۳۴ و ۱۳۵) و فراز خطبه ۲۱۶ نهج‌البلاغه تحلیل کنید.`,
+        keywords: [`پشیمانی`, `استغفار`, `انفاق`, `گذشت`, `خشم`, `حق‌الناس`, `حق‌الله`, `توبه اجتماعی`, `خیرخواهی`, `یاری`],
+        modelAnswer: `توبه اصیل با انقلاب درونی و پشیمانی قلبی فرد (ذکر خدا و استغفار بدون اصرار بر گناه در آیه ۱۳۵ آل‌عمران) آغاز می‌شود، اما در همان حال متوقف نمی‌ماند؛ بلکه در رفتار اجتماعی متقین (آیه ۱۳۴ آل‌عمران: انفاق، فروبردن خشم و گذشت از مردم) و جبران حقوق الهی و حق‌الناس مادی و معنوی ادامه می‌یابد. سرانجام، بر پایه توصیه امام علی (ع) در خطبه ۲۱۶ نهج‌البلاغه، خیرخواهی همگانی در اجرای حقوق و یاری یکدیگر، به «توبه اجتماعی» و اصلاح انحرافات کلان جامعه می‌انجامد.`,
+        hint: `ویژگی‌های متقین در آیه ۱۳۴ آل‌عمران و سفارش امام علی (ع) به خیرخواهی و یاری در خطبه ۲۱۶ را به توبه فردی پیوند دهید.`,
+        explanation: `در نگاه اسلام، توبه یک حرکت جامع است که از اصلاح باطن فرد آغاز شده، به ادای حقوق مردم و خدا گسترش می‌یابد و به سلامت و عدالت اجتماعی منجر می‌شود.`,
+        source: `آیات ۱۳۴ و ۱۳۵ آل‌عمران و خطبه ۲۱۶ نهج‌البلاغه`
+      }
+    ];
+
+    const STUDY_CARDS = [
+      {
+        category: `hadith`,
+        badge: `حدیث قدسی • آغاز درس`,
+        title: `شوق پروردگار به بازگشت بندگان`,
+        arabic: `يَا دَاوُدُ! لَوْ عَلِمَ الْمُدْبِرُونَ عَنِّي كَيْفَ انْتِظَارِي لَهُمْ وَ شَوْقِي إِلَى تَوْبَتِهِمْ لَمَاتُوا شَوْقاً إِلَيَّ وَ لَتَقَطَّعَتْ أَوْصَالُهُمْ`,
+        translation: `ای داود! اگر آنان که از من روی گردانده‌اند می‌دانستند که چگونه انتظار آنها را می‌کشم و شوق بازگشتشان را دارم، بدون شک از شوق آمدن به سوی من جان می‌دادند و بندبند وجودشان از محبت من از هم می‌گسست.`,
+        points: [
+          `تصمیم‌های جدید همیشه برای تکمیل پیمان قبلی نیست؛ گاه برای بازگشت از مسیر غلط است که «توبه» نام دارد.`,
+          `منبع: میزان‌الحکمه، ج ۴، ص ۲۷۹۷.`
+        ]
+      },
+      {
+        category: `hadith`,
+        badge: `حکایت و تحلیل • داستان راستان`,
+        title: `عبد یا آزاد؟ (تحول بشر حافی) و انقلاب علیه خود`,
+        arabic: ``,
+        translation: `مرد عابد در پاسخ به کنیز خانه باشکوه فرمود: «اگر بنده بود از مولایش شرم می‌کرد و چنین نمی‌کرد!» این سخن تلنگری شد تا صاحب خانه علیه تمایلات نفسانی خود قیام کند.`,
+        points: [
+          `انسان می‌تواند با پیروی از عقل و نفس لوّامه (خودِ عالی)، علیه تمایلات ناپسند و نفس امّاره (خودِ دانی) انقلاب نماید.`,
+          `منبع: داستان راستان، شهید مطهری، داستان ۴۴.`
+        ]
+      },
+      {
+        category: `hadith`,
+        badge: `حدیث • حقیقت و پاکی توبه`,
+        title: `پشیمانی قلبی و شست‌وشوی دل‌ها`,
+        arabic: `اَلتَّائِبُ مِنَ الذَّنْبِ كَمَنْ لَا ذَنْبَ لَهُ  •  اَلتَّوْبَةُ تُطَهِّرُ الْقُلُوبَ وَ تَغْسِلُ الذُّنُوبَ`,
+        translation: `پیامبر اکرم (ص): کسی که از گناه توبه کرده مانند کسی است که هیچ گناهی نکرده است. | امام علی (ع): توبه دل‌ها را پاک می‌کند و گناهان را می‌شوید. | امام باقر (ع): برای توبه کردن پشیمانی کافی است.`,
+        points: [
+          `توبه در لغت یعنی بازگشت و در اصطلاح یعنی بازگشت از گناه به سوی عفو الهی با پشیمانی قلبی و قصد تکرار نکردن.`,
+          `گناه آلودگی و توبه پاکی است؛ لذا به توبه «پیرایش» یا «تخلیه» نیز می‌گویند.`
+        ]
+      },
+      {
+        category: `quran`,
+        badge: `آیه ۵۳ سوره زمر`,
+        title: `آمرزش همه گناهان حتی شرک`,
+        arabic: `قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ`,
+        translation: `بگو ای بندگان من که بسیار به خود ستم روا داشته‌اید، از رحمت الهی ناامید نشوید، همانا خداوند همه گناهان را می‌آمرزد؛ زیرا او آمرزنده مهربان است.`,
+        points: [
+          `نکته ۱ بخش «توبه و پاکی»: هیچ گناهی بیرون از دایره عفو الهی در صورت توبه واقعی نیست.`,
+          `خطاب «یَا عِبَادِی» اوج مهربانی خدا با گناهکاران پشیمان است.`
+        ]
+      },
+      {
+        category: `quran`,
+        badge: `آیه ۷۰ سوره فرقان و آیه ۲۲۲ بقره`,
+        title: `تبدیل سیئات به حسنات و محبوبیت تکرار توبه`,
+        arabic: `إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَ يُحِبُّ الْمُتَطَهِّرِينَ`,
+        translation: `خداوند کسانی را که زیاد توبه می‌کنند و پاکیزگان را دوست دارد. (بقره ۲۲۲) | کسی که بازگردد و ایمان آورد و عمل صالح انجام دهد، خداوند گناهان آنان را به حسنات تبدیل می‌کند. (فرقان ۷۰)`,
+        points: [
+          `توبه در جوانی آسان‌تر و محبوب‌تر است («کسی نزد من محبوب‌تر از جوان توبه‌کار نیست» — پیامبر ص).`,
+          `تکرار توبه واقعی نشانه زنده بودن قلب است (روایت محمدبن مسلم و آیه ۲۵ شوری: «وَ هُوَ الَّذِي يَقْبَلُ التَّوْبَةَ عَنْ عِبَادِهِ»).`
+        ]
+      },
+      {
+        category: `concept`,
+        badge: `مفهوم کلیدی • موانع بازگشت`,
+        title: `دو حیله بزرگ شیطان: ناامیدی و تسویف`,
+        arabic: ``,
+        translation: `۱) ناامید کردن از رحمت الهی: پس از کشاندن فرد به گناه، با القای سیاهی پرونده («آب که از سر گذشت...») مانع بازگشت می‌شود. ۲) تسویف (امروز و فردا کردن): از ریشه «سَوفَ» که بیشتر جوانان را هدف می‌گیرد و با تمثیل «خاربن مولوی» ریشه‌دار شدن گناه را نشان می‌دهد.`,
+        points: [
+          `رباعی: «این درگه ما درگه نومیدی نیست / صد بار اگر توبه شکستی بازآ».`,
+          `درِ توبه همیشه باز است، اما اگر گناه بر روح غلبه کند، ممکن است توفیق و میل پشیمانی از بین برود.`
+        ]
+      },
+      {
+        category: `quran`,
+        badge: `آیه ۲۱ سوره نور و آیات ۱۳۴–۱۳۶ آل‌عمران`,
+        title: `دوری از زمینه‌های گناه و اوصاف پرهیزکاران`,
+        arabic: `يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ`,
+        translation: `ای کسانی که ایمان آورده‌اید، از گام‌های شیطان پیروی نکنید! | آل‌عمران ۱۳۴-۱۳۵: پرهیزکاران در وسعت و تنگدستی انفاق می‌کنند، خشم را فرو می‌برند، از مردم می‌گذرند، به یاد خدا استغفار می‌کنند و آگاهانه بر گناه پافشاری نمی‌ورزند.`,
+        points: [
+          `توبه‌کننده باید از افراد، مکان‌ها و موقعیت‌های زمینه‌ساز گناه (از جمله گروه‌ها و رسانه‌های نامناسب فضای مجازی) دوری کند.`
+        ]
+      },
+      {
+        category: `concept`,
+        badge: `مفهوم کلیدی • جبران حقوق و بهار توبه`,
+        title: `حق‌الله، حق‌الناس مادی و معنوی و توبه اجتماعی`,
+        arabic: ``,
+        translation: `جبران حق‌الله با قضای تدریجی نماز و روزه است و اگر تلاش کرد و نتوانست، خدا بقیه را عفو می‌کند. جبران حق‌الناس با ادای حق و جلب رضایت است و در صورت عدم دسترسی، صدقه و دعای خیر به نیابت از صاحبان حق.`,
+        points: [
+          `حقوق معنوی (آبرو، دل والدین، بدبین نکردن به دین، مسئولیت فضای مجازی) بسیار مهم‌تر از حقوق مادی‌اند.`,
+          `جامعه نیز در برابر انحرافاتی چون ربا، رشوه، بی‌توجهی به عفاف، ظلم کردن و ظلم‌پذیری نیازمند «توبه اجتماعی» است (خطبه ۲۱۶ نهج‌البلاغه).`,
+          `بهار توبه ایام جوانی است؛ پیش از شدت گرفتن حرص، طمع، حب جاه و مال و پیش از رسیدن اجل.`
+        ]
+      }
+    ];
+
+    const BADGES = [
+      {
+        id: `b_first`,
+        title: `نخستین گام بازگشت`,
+        desc: `ثبت نام و پاسخ صحیح به اولین چالش بازی`,
+        icon: `footprints`,
+        check: function (s) { return countCorrect(s) >= 1; }
+      },
+      {
+        id: `b_stage1`,
+        title: `انقلاب درونی`,
+        desc: `پاسخ صحیح به دست‌کم ۵ پرسش از مرحله اول (حقیقت توبه)`,
+        icon: `flame`,
+        check: function (s) { return countCorrectInStage(s, 1) >= 5; }
+      },
+      {
+        id: `b_stage2`,
+        title: `شکارچی تسویف`,
+        desc: `پاسخ صحیح به دست‌کم ۵ پرسش از مرحله دوم (حیله‌های شیطان)`,
+        icon: `shield-check`,
+        check: function (s) { return countCorrectInStage(s, 2) >= 5; }
+      },
+      {
+        id: `b_stage3`,
+        title: `امین حقوق مردم`,
+        desc: `پاسخ صحیح به دست‌کم ۵ پرسش از مرحله سوم (جبران حقوق)`,
+        icon: `scale`,
+        check: function (s) { return countCorrectInStage(s, 3) >= 5; }
+      },
+      {
+        id: `b_stage4`,
+        title: `متدبّر در آیات`,
+        desc: `پاسخ صحیح به دست‌کم ۵ پرسش از مرحله چهارم (آیات و احادیث)`,
+        icon: `book-open`,
+        check: function (s) { return countCorrectInStage(s, 4) >= 5; }
+      },
+      {
+        id: `b_streak`,
+        title: `تلاش‌گرِ استوار`,
+        desc: `دستیابی به زنجیره ۳ پاسخ صحیح پیاپی بدون خطا`,
+        icon: `trophy`,
+        check: function (s) { return s.bestStreak >= 3; }
+      }
+    ];
+
+    const PEER_BENCHMARKS = [
+      { name: `زهرا محمدی`, score: 420, completed: 24, accuracy: 92 },
+      { name: `امیرحسین رضایی`, score: 355, completed: 21, accuracy: 86 },
+      { name: `فاطمه کریمی`, score: 290, completed: 18, accuracy: 83 },
+      { name: `محمدجواد حسینی`, score: 195, completed: 13, accuracy: 77 },
+      { name: `سارا احمدی`, score: 110, completed: 8, accuracy: 75 }
+    ];
+
+    /* Application State */
+    const DEFAULT_STATE = {
+      studentName: ``,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      totalTimeSec: 0,
+      results: {},
+      selectedStage: 1,
+      typeFilter: `all`,
+      diffFilter: `all`,
+      currentIndex: 0
+    };
+
+    let appState = cloneDefaultState();
+    let activeQueue = [];
+    let questionElapsed = 0;
+    let timerPaused = false;
+    let timerIntervalId = null;
+    let matchSelection = { left: null, right: null };
+    let matchPairsDone = {};
+    let matchAttempts = 0;
+    let shuffledRightPool = [];
+
+    function cloneDefaultState() {
+      return {
+        studentName: ``,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        totalTimeSec: 0,
+        results: {},
+        selectedStage: 1,
+        typeFilter: `all`,
+        diffFilter: `all`,
+        currentIndex: 0
+      };
+    }
+
+    function countCorrect(st) {
+      return Object.values(st.results || {}).filter(function (r) { return r && r.correct; }).length;
+    }
+
+    function countAttempted(st) {
+      return Object.keys(st.results || {}).length;
+    }
+
+    function countCorrectInStage(st, stageId) {
+      return QUESTIONS.filter(function (q) {
+        return q.stage === stageId && st.results[q.id] && st.results[q.id].correct;
+      }).length;
+    }
+
+    function getRankTitle(score) {
+      if (score >= 450) return `الگوی بازگشت و بصیرت`;
+      if (score >= 300) return `سالک آگاه و متدبر`;
+      if (score >= 160) return `رهرو صادق مسیر توبه`;
+      if (score >= 50) return `نوجوی بیدار`;
+      return `رهرو آغازگر`;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fail silently in offline/static test */
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+            if (!appState.results || typeof appState.results !== `object`) {
+              appState.results = {};
+            }
+          }
+        }
+      } catch (e) {
+        /* Fallback to default */
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      const feedback = document.getElementById(`student-name-feedback`);
+      if (nameInput && appState.studentName) {
+        nameInput.value = appState.studentName;
+        if (feedback) {
+          feedback.textContent = `خوش آمدید ${appState.studentName} عزیز! پیشرفت شما به صورت خودکار ذخیره می‌شود.`;
+          feedback.className = `form-feedback is-success`;
+        }
+      }
+
+      syncFilterChips();
+      rebuildQueue(false);
+      renderAll();
+      startTimerLoop();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    function saveStudentProfile() {
+      const input = document.getElementById(`student-name-input`);
+      const feedback = document.getElementById(`student-name-feedback`);
+      if (!input || !feedback) return;
+      const val = input.value.trim();
+      if (val.length < 2) {
+        feedback.textContent = `لطفاً نام و نام خانوادگی خود را (حداقل ۲ حرف) وارد کنید.`;
+        feedback.className = `form-feedback is-error`;
+        input.focus();
+        return;
+      }
+      appState.studentName = val;
+      feedback.textContent = `خوش آمدید ${val} عزیز! نام شما ثبت شد و تمام امتیازات در کارنامه ذخیره می‌شود.`;
+      feedback.className = `form-feedback is-success`;
+      persistState();
+      renderLeaderboard();
+    }
+
+    function switchWorkspace(tabKey) {
+      const tabs = [`play`, `study`, `leaderboard`, `report`];
+      tabs.forEach(function (k) {
+        const panel = document.getElementById(`workspace-${k}`);
+        const btn = document.getElementById(`tab-btn-${k}`);
+        if (panel) panel.classList.toggle(`is-active`, k === tabKey);
+        if (btn) btn.classList.toggle(`is-active`, k === tabKey);
+      });
+      if (tabKey === `leaderboard`) renderLeaderboard();
+      if (tabKey === `report`) renderReport();
+      if (tabKey === `study`) renderStudyCards(`all`);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function selectStage(stageId) {
+      appState.selectedStage = stageId;
+      appState.typeFilter = `all`;
+      appState.diffFilter = `all`;
+      appState.currentIndex = 0;
+      syncFilterChips();
+      rebuildQueue(true);
+      renderStages();
+      renderArenaQuestion();
+      persistState();
+    }
+
+    function setTypeFilter(typeVal, btnEl) {
+      appState.typeFilter = typeVal;
+      appState.selectedStage = 0;
+      appState.currentIndex = 0;
+      syncFilterChips();
+      rebuildQueue(true);
+      renderStages();
+      renderArenaQuestion();
+      persistState();
+    }
+
+    function setDiffFilter(diffVal, btnEl) {
+      appState.diffFilter = diffVal;
+      appState.selectedStage = 0;
+      appState.currentIndex = 0;
+      syncFilterChips();
+      rebuildQueue(true);
+      renderStages();
+      renderArenaQuestion();
+      persistState();
+    }
+
+    function syncFilterChips() {
+      document.querySelectorAll(`[data-type]`).forEach(function (el) {
+        el.classList.toggle(`is-active`, el.getAttribute(`data-type`) === appState.typeFilter);
+      });
+      document.querySelectorAll(`[data-diff]`).forEach(function (el) {
+        el.classList.toggle(`is-active`, el.getAttribute(`data-diff`) === appState.diffFilter);
+      });
+    }
+
+    function startAllUnanswered() {
+      appState.selectedStage = 0;
+      appState.typeFilter = `all`;
+      appState.diffFilter = `all`;
+      syncFilterChips();
+      rebuildQueue(false);
+      const firstUnanswered = activeQueue.findIndex(function (q) { return !appState.results[q.id]; });
+      appState.currentIndex = firstUnanswered >= 0 ? firstUnanswered : 0;
+      renderStages();
+      renderArenaQuestion();
+      persistState();
+    }
+
+    function rebuildQueue(resetIdx) {
+      activeQueue = QUESTIONS.filter(function (q) {
+        if (appState.selectedStage && appState.selectedStage > 0 && q.stage !== appState.selectedStage) return false;
+        if (appState.typeFilter !== `all` && q.type !== appState.typeFilter) return false;
+        if (appState.diffFilter !== `all` && q.diff !== appState.diffFilter) return false;
+        return true;
+      });
+      if (resetIdx || appState.currentIndex >= activeQueue.length) {
+        appState.currentIndex = 0;
+      }
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderStages();
+      renderArenaQuestion();
+      renderStudyCards(`all`);
+      renderBadges();
+      renderLeaderboard();
+      renderReport();
+    }
+
+    function renderKPIs() {
+      const scoreEl = document.getElementById(`kpi-score`);
+      const rankEl = document.getElementById(`kpi-rank-title`);
+      const progEl = document.getElementById(`kpi-progress`);
+      const countEl = document.getElementById(`kpi-completed-count`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const streakEl = document.getElementById(`kpi-streak`);
+      const badgesEl = document.getElementById(`kpi-badges`);
+      const timeEl = document.getElementById(`kpi-time`);
+
+      const correct = countCorrect(appState);
+      const attempted = countAttempted(appState);
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const unlockedCount = BADGES.filter(function (b) { return b.check(appState); }).length;
+
+      if (scoreEl) scoreEl.textContent = toFa(appState.score);
+      if (rankEl) rankEl.textContent = getRankTitle(appState.score);
+      if (progEl) progEl.textContent = `${toFa(pct)}٪`;
+      if (countEl) countEl.textContent = `${toFa(correct)} از ${toFa(QUESTIONS.length)} چالش`;
+      if (accEl) accEl.textContent = `${toFa(acc)}٪`;
+      if (streakEl) streakEl.textContent = `بیشترین زنجیره: ${toFa(appState.bestStreak)} پاسخ پیاپی`;
+      if (badgesEl) badgesEl.textContent = `${toFa(unlockedCount)} از ${toFa(BADGES.length)}`;
+      if (timeEl) timeEl.textContent = `زمان کل فعالیت: ${formatTime(appState.totalTimeSec)}`;
+    }
+
+    function renderStages() {
+      const grid = document.getElementById(`stages-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = STAGES.map(function (st) {
+        const total = QUESTIONS.filter(function (q) { return q.stage === st.id; }).length;
+        const done = countCorrectInStage(appState, st.id);
+        const pct = Math.round((done / total) * 100);
+        const isSel = appState.selectedStage === st.id;
+        return `
+          <article class="stage-card ${isSel ? `is-selected` : ``}">
+            <div>
+              <div class="stage-top">
+                <span class="stage-num">مرحله ${toFa(st.id)}</span>
+                <span class="badge-emerald">${st.diff}</span>
+              </div>
+              <h3 class="stage-title">${st.title}</h3>
+              <p class="stage-summary">${st.desc}</p>
+            </div>
+            <div>
+              <div class="bar-head">
+                <span>پیشرفت مرحله</span>
+                <span>${toFa(done)} از ${toFa(total)}</span>
+              </div>
+              <div class="progress-track" style="margin-block: var(--space-xs) var(--space-md);">
+                <div class="progress-fill" style="width: ${pct}%;"></div>
+              </div>
+              <button type="button" class="btn ${isSel ? `btn-primary` : `btn-secondary`} btn-sm" style="width: 100%;" onclick="selectStage(${st.id})">
+                ${isSel ? `در حال اجرا` : `انتخاب و شروع مرحله`}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function startTimerLoop() {
+      if (timerIntervalId) clearInterval(timerIntervalId);
+      timerIntervalId = setInterval(function () {
+        const playPanel = document.getElementById(`workspace-play`);
+        const isPlayVisible = playPanel && playPanel.classList.contains(`is-active`);
+        const currentQ = activeQueue[appState.currentIndex];
+        const alreadyAnswered = currentQ && Boolean(appState.results[currentQ.id]);
+        if (isPlayVisible && !timerPaused && currentQ && !alreadyAnswered) {
+          questionElapsed += 1;
+          appState.totalTimeSec += 1;
+          updateTimerDOM();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDOM() {
+      const disp = document.getElementById(`timer-display`);
+      const pill = document.getElementById(`arena-timer`);
+      const timeEl = document.getElementById(`kpi-time`);
+      if (disp) disp.textContent = formatTime(questionElapsed);
+      if (pill) pill.classList.toggle(`is-fast`, questionElapsed <= 20);
+      if (timeEl) timeEl.textContent = `زمان کل فعالیت: ${formatTime(appState.totalTimeSec)}`;
+    }
+
+    function toggleTimerPause() {
+      timerPaused = !timerPaused;
+      const btn = document.getElementById(`pause-timer-btn`);
+      if (btn) btn.textContent = timerPaused ? `ادامه زمان` : `توقف زمان`;
+    }
+
+    function toggleHint() {
+      const hintBox = document.getElementById(`arena-hint`);
+      if (!hintBox) return;
+      hintBox.classList.toggle(`is-visible`);
+    }
+
+    function renderArenaQuestion() {
+      const stageBadge = document.getElementById(`arena-stage-badge`);
+      const typeBadge = document.getElementById(`arena-type-badge`);
+      const diffBadge = document.getElementById(`arena-diff-badge`);
+      const counterEl = document.getElementById(`arena-counter`);
+      const bodyEl = document.getElementById(`arena-body`);
+      const hintBox = document.getElementById(`arena-hint`);
+      const feedbackCard = document.getElementById(`arena-feedback`);
+
+      if (!bodyEl) return;
+
+      if (activeQueue.length === 0) {
+        if (counterEl) counterEl.textContent = `۰ پرسش`;
+        bodyEl.innerHTML = `
+          <div class="clue-card">
+            در این ترکیب فیلتر، پرسشی یافت نشد. لطفاً روی «همه گونه‌ها» یا یکی از مراحل ۴گانه کلیک کنید.
+          </div>
+        `;
+        if (feedbackCard) feedbackCard.classList.remove(`is-visible`);
+        if (hintBox) hintBox.classList.remove(`is-visible`);
+        return;
+      }
+
+      const q = activeQueue[appState.currentIndex];
+      const savedRes = appState.results[q.id];
+      questionElapsed = savedRes && typeof savedRes.elapsed === `number` ? savedRes.elapsed : 0;
+      updateTimerDOM();
+
+      if (stageBadge) stageBadge.textContent = `مرحله ${toFa(q.stage)}`;
+      if (typeBadge) typeBadge.textContent = TYPE_LABELS[q.type];
+      if (diffBadge) diffBadge.textContent = q.diff;
+      if (counterEl) counterEl.textContent = `پرسش ${toFa(appState.currentIndex + 1)} از ${toFa(activeQueue.length)}`;
+
+      if (hintBox) {
+        hintBox.classList.remove(`is-visible`);
+        hintBox.textContent = `راهنمای آموزشی: ${q.hint}`;
+      }
+
+      let html = ``;
+
+      if (q.arabic) {
+        html += `
+          <div class="quran-frame" style="margin-bottom: var(--space-md);">
+            <p class="arabic-verse">${q.arabic}</p>
+            <p class="verse-translation">${q.translation}</p>
+            <div class="verse-source">${q.verseSource}</div>
+          </div>
+        `;
+      }
+
+      if (q.clue) {
+        html += `<div class="clue-card" style="margin-bottom: var(--space-md);">${q.clue}</div>`;
+      }
+
+      html += `<h3 class="question-prompt" style="margin-bottom: var(--space-md);">${q.prompt}</h3>`;
+
+      if (q.type === `mcq` || q.type === `mystery` || q.type === `quran`) {
+        const letters = [`الف`, `ب`, `ج`, `د`];
+        html += `<div class="options-grid">`;
+        q.options.forEach(function (opt, idx) {
+          let cls = `option-btn`;
+          let disabledAttr = ``;
+          if (savedRes) {
+            disabledAttr = `disabled`;
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === savedRes.choice && !savedRes.correct) cls += ` is-wrong`;
+          }
+          html += `
+            <button type="button" class="${cls}" ${disabledAttr} onclick="answerMcq(${idx})">
+              <span class="option-letter">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      } else if (q.type === `tf`) {
+        let trueCls = `tf-btn`;
+        let falseCls = `tf-btn`;
+        let disabledAttr = ``;
+        if (savedRes) {
+          disabledAttr = `disabled`;
+          if (q.correct === true) trueCls += ` is-correct`;
+          else if (savedRes.choice === true) trueCls += ` is-wrong`;
+          if (q.correct === false) falseCls += ` is-correct`;
+          else if (savedRes.choice === false) falseCls += ` is-wrong`;
+        }
+        html += `
+          <div class="tf-grid">
+            <button type="button" class="${trueCls}" ${disabledAttr} onclick="answerTf(true)">
+              <span>درست است ✓</span>
+            </button>
+            <button type="button" class="${falseCls}" ${disabledAttr} onclick="answerTf(false)">
+              <span>نادرست است ✗</span>
+            </button>
+          </div>
+        `;
+      } else if (q.type === `match`) {
+        html += buildMatchHTML(q, savedRes);
+      } else if (q.type === `essay`) {
+        const prevText = savedRes && savedRes.text ? savedRes.text : ``;
+        html += `
+          <div class="essay-wrap">
+            <label for="essay-textarea" class="field-label">پاسخ تشریحی خود را بنویسید:</label>
+            <textarea id="essay-textarea" class="essay-input" ${savedRes ? `disabled` : ``}>${prevText}</textarea>
+            <div class="form-feedback" id="essay-validation"></div>
+            ${savedRes ? `` : `
+              <div>
+                <button type="button" class="btn btn-primary" onclick="submitEssay()">
+                  ثبت و ارزیابی هوشمند پاسخ
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = html;
+
+      if (savedRes) {
+        showFeedback(q, savedRes);
+      } else if (feedbackCard) {
+        feedbackCard.className = `feedback-card`;
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function buildMatchHTML(q, savedRes) {
+      matchSelection = { left: null, right: null };
+      matchPairsDone = {};
+      matchAttempts = 0;
+
+      if (!savedRes) {
+        shuffledRightPool = q.pairs.map(function (p, i) { return { text: p.right, origIdx: i }; });
+        shuffledRightPool.sort(function (a, b) {
+          return ((a.origIdx * 7 + q.id.length * 3) % 5) - ((b.origIdx * 7 + q.id.length * 3) % 5);
+        });
+      } else {
+        shuffledRightPool = q.pairs.map(function (p, i) { return { text: p.right, origIdx: i }; });
+      }
+
+      let leftHtml = `<div class="match-col"><div class="match-col-title">ستون اول (کلیک برای انتخاب)</div>`;
+      q.pairs.forEach(function (p, i) {
+        const pairedBadge = savedRes ? `<span class="match-badge">${toFa(i + 1)}</span>` : `<span class="match-badge" id="m-l-badge-${i}">${toFa(i + 1)}</span>`;
+        leftHtml += `
+          <button type="button" class="match-item ${savedRes ? `is-paired` : ``}" id="m-left-${i}" ${savedRes ? `disabled` : ``} onclick="selectMatchSide('left', ${i})">
+            <span>${p.left}</span>
+            ${pairedBadge}
+          </button>
+        `;
+      });
+      leftHtml += `</div>`;
+
+      let rightHtml = `<div class="match-col"><div class="match-col-title">ستون دوم (همتای مرتبط)</div>`;
+      shuffledRightPool.forEach(function (item, displayIdx) {
+        const badgeText = savedRes ? toFa(item.origIdx + 1) : `؟`;
+        rightHtml += `
+          <button type="button" class="match-item ${savedRes ? `is-paired` : ``}" id="m-right-${item.origIdx}" ${savedRes ? `disabled` : ``} onclick="selectMatchSide('right', ${item.origIdx})">
+            <span>${item.text}</span>
+            <span class="match-badge" id="m-r-badge-${item.origIdx}">${badgeText}</span>
+          </button>
+        `;
+      });
+      rightHtml += `</div>`;
+
+      return `<div class="matching-layout">${leftHtml}${rightHtml}</div>`;
+    }
+
+    function selectMatchSide(side, idx) {
+      const q = activeQueue[appState.currentIndex];
+      if (!q || appState.results[q.id]) return;
+      if (side === `left` && Object.prototype.hasOwnProperty.call(matchPairsDone, idx)) return;
+      if (side === `right` && Object.values(matchPairsDone).indexOf(idx) >= 0) return;
+
+      document.querySelectorAll(`.match-item.is-selected`).forEach(function (el) {
+        if ((side === `left` && el.id.startsWith(`m-left-`)) || (side === `right` && el.id.startsWith(`m-right-`))) {
+          el.classList.remove(`is-selected`);
+        }
+      });
+
+      matchSelection[side] = idx;
+      const el = document.getElementById(`m-${side}-${idx}`);
+      if (el) el.classList.add(`is-selected`);
+
+      if (matchSelection.left !== null && matchSelection.right !== null) {
+        const l = matchSelection.left;
+        const r = matchSelection.right;
+        const lBtn = document.getElementById(`m-left-${l}`);
+        const rBtn = document.getElementById(`m-right-${r}`);
+
+        if (l === r) {
+          matchPairsDone[l] = r;
+          if (lBtn) {
+            lBtn.classList.remove(`is-selected`);
+            lBtn.classList.add(`is-paired`);
+            lBtn.disabled = true;
+          }
+          if (rBtn) {
+            rBtn.classList.remove(`is-selected`);
+            rBtn.classList.add(`is-paired`);
+            rBtn.disabled = true;
+            const rb = document.getElementById(`m-r-badge-${r}`);
+            if (rb) rb.textContent = toFa(l + 1);
+          }
+          matchSelection = { left: null, right: null };
+
+          if (Object.keys(matchPairsDone).length === q.pairs.length) {
+            const isClean = matchAttempts <= 1;
+            const pts = recordQuestionOutcome(q, true, isClean ? `perfect` : `assisted`, { attempts: matchAttempts });
+            showFeedback(q, appState.results[q.id]);
+          }
+        } else {
+          matchAttempts += 1;
+          if (lBtn) lBtn.classList.add(`is-mismatch`);
+          if (rBtn) rBtn.classList.add(`is-mismatch`);
+          matchSelection = { left: null, right: null };
+          setTimeout(function () {
+            if (lBtn) lBtn.classList.remove(`is-selected`, `is-mismatch`);
+            if (rBtn) rBtn.classList.remove(`is-selected`, `is-mismatch`);
+          }, 420);
+        }
+      }
+    }
+
+    function answerMcq(choiceIdx) {
+      const q = activeQueue[appState.currentIndex];
+      if (!q || appState.results[q.id]) return;
+      const isCorrect = choiceIdx === q.correct;
+      recordQuestionOutcome(q, isCorrect, choiceIdx, {});
+      renderArenaQuestion();
+    }
+
+    function answerTf(boolChoice) {
+      const q = activeQueue[appState.currentIndex];
+      if (!q || appState.results[q.id]) return;
+      const isCorrect = boolChoice === q.correct;
+      recordQuestionOutcome(q, isCorrect, boolChoice, {});
+      renderArenaQuestion();
+    }
+
+    function normalizeFa(str) {
+      return String(str)
+        .replace(/ي/g, `ی`)
+        .replace(/ك/g, `ک`)
+        .replace(/[\u064B-\u065F\u0670]/g, ``)
+        .replace(/\s+/g, ` `)
+        .trim();
+    }
+
+    function submitEssay() {
+      const q = activeQueue[appState.currentIndex];
+      const textarea = document.getElementById(`essay-textarea`);
+      const errEl = document.getElementById(`essay-validation`);
+      if (!q || !textarea || appState.results[q.id]) return;
+
+      const raw = textarea.value.trim();
+      if (raw.length < 20) {
+        if (errEl) {
+          errEl.textContent = `لطفاً پاسخ تشریحی کامل‌تری (حداقل ۲۰ حرف) بنویسید تا سامانه بتواند مفاهیم آن را ارزیابی کند.`;
+          errEl.className = `form-feedback is-error`;
+        }
+        return;
+      }
+
+      const norm = normalizeFa(raw);
+      const matched = [];
+      const missed = [];
+      q.keywords.forEach(function (kw) {
+        if (norm.indexOf(normalizeFa(kw)) >= 0) matched.push(kw);
+        else missed.push(kw);
+      });
+
+      const ratio = matched.length / q.keywords.length;
+      const isPassing = ratio >= 0.35;
+      recordQuestionOutcome(q, isPassing, raw, {
+        text: raw,
+        matched: matched,
+        missed: missed,
+        ratio: ratio
+      });
+      renderArenaQuestion();
+    }
+
+    function recordQuestionOutcome(q, isCorrect, choiceVal, extra) {
+      const base = DIFF_POINTS[q.diff] || 10;
+      let earned = 0;
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        const speedBonus = questionElapsed <= 20 ? Math.round(base * 0.3) : 0;
+        const streakBonus = Math.min(5, Math.max(0, appState.streak - 1));
+        earned = base + speedBonus + streakBonus;
+        if (q.type === `essay` && extra && typeof extra.ratio === `number` && extra.ratio < 0.65) {
+          earned = Math.round(earned * 0.75);
+        }
+        appState.score += earned;
+      } else {
+        appState.streak = 0;
+      }
+
+      appState.results[q.id] = Object.assign({
+        correct: isCorrect,
+        choice: choiceVal,
+        points: earned,
+        elapsed: questionElapsed
+      }, extra || {});
+
+      renderKPIs();
+      renderStages();
+      renderBadges();
+      renderLeaderboard();
+      renderReport();
+      persistState();
+      return earned;
+    }
+
+    function showFeedback(q, res) {
+      const card = document.getElementById(`arena-feedback`);
+      const titleEl = document.getElementById(`feedback-title`);
+      const bodyEl = document.getElementById(`feedback-body`);
+      const extraEl = document.getElementById(`feedback-extra`);
+      const srcEl = document.getElementById(`feedback-source`);
+      const nextBtn = document.getElementById(`next-question-btn`);
+
+      if (!card || !titleEl || !bodyEl || !extraEl || !srcEl) return;
+
+      card.className = `feedback-card is-visible ${res.correct ? `is-positive` : `is-negative`}`;
+      if (q.type === `essay` && res.correct && res.ratio < 0.65) {
+        card.className = `feedback-card is-visible is-partial`;
+      }
+
+      if (res.correct) {
+        titleEl.textContent = `آفرین! پاسخ شما دقیق بود (+${toFa(res.points)} امتیاز)`;
+      } else {
+        titleEl.textContent = `نیاز به دقت بیشتر — پاسخ تشریحی را مرور کنید`;
+      }
+
+      bodyEl.textContent = q.explanation;
+
+      if (q.type === `essay`) {
+        const matchedChips = (res.matched || []).map(function (w) {
+          return `<span class="badge-emerald">✓ ${w}</span>`;
+        }).join(``);
+        const missedChips = (res.missed || []).map(function (w) {
+          return `<span class="badge-brass">پیشنهاد تکمیل: ${w}</span>`;
+        }).join(``);
+        extraEl.innerHTML = `
+          <div style="margin-top: var(--space-sm); background: var(--surface-elevated); padding: var(--space-md); border-radius: var(--rounded); border: var(--warm-hairline);">
+            <div class="field-label" style="margin-bottom: var(--space-xs);">پاسخ استاندارد کتاب درسی:</div>
+            <p style="margin: 0; color: var(--on-surface);">${q.modelAnswer}</p>
+            <div class="keyword-chips">${matchedChips}${missedChips}</div>
+          </div>
+        `;
+      } else {
+        extraEl.innerHTML = ``;
+      }
+
+      srcEl.textContent = `منبع: ${q.source}`;
+      if (nextBtn) {
+        nextBtn.textContent = appState.currentIndex < activeQueue.length - 1 ? `پرسش بعدی ←` : `پایان این مجموعه و بازگشت به ابتدا`;
+      }
+    }
+
+    function nextQuestion() {
+      if (activeQueue.length === 0) return;
+      if (appState.currentIndex < activeQueue.length - 1) {
+        appState.currentIndex += 1;
+      } else {
+        appState.currentIndex = 0;
+      }
+      persistState();
+      renderArenaQuestion();
+    }
+
+    function prevQuestion() {
+      if (activeQueue.length === 0) return;
+      if (appState.currentIndex > 0) {
+        appState.currentIndex -= 1;
+      } else {
+        appState.currentIndex = activeQueue.length - 1;
+      }
+      persistState();
+      renderArenaQuestion();
+    }
+
+    /* Study Explorer */
+    function filterStudy(cat, btn) {
+      document.querySelectorAll(`[data-study]`).forEach(function (el) {
+        el.classList.toggle(`is-active`, el.getAttribute(`data-study`) === cat);
+      });
+      renderStudyCards(cat);
+    }
+
+    function renderStudyCards(cat) {
+      const grid = document.getElementById(`study-grid`);
+      if (!grid) return;
+
+      const list = STUDY_CARDS.filter(function (c) {
+        return cat === `all` || c.category === cat;
+      });
+
+      grid.innerHTML = list.map(function (c) {
+        const arabicBlock = c.arabic ? `<p class="arabic-verse" style="font-size: 1.35rem; background: var(--surface-elevated); padding: var(--space-sm); border-radius: var(--rounded);">${c.arabic}</p>` : ``;
+        const ptsHtml = c.points.map(function (pt) { return `<li>${pt}</li>`; }).join(``);
+        return `
+          <article class="concept-card">
+            <div><span class="badge-brass">${c.badge}</span></div>
+            <h3>${c.title}</h3>
+            ${arabicBlock}
+            <p>${c.translation}</p>
+            <ul>${ptsHtml}</ul>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* Badges & Leaderboard */
+    function renderBadges() {
+      const grid = document.getElementById(`badges-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = BADGES.map(function (b) {
+        const unlocked = b.check(appState);
+        return `
+          <article class="badge-tile ${unlocked ? `is-unlocked` : ``}">
+            <div class="badge-icon-circle">
+              <i data-lucide="${b.icon}" width="26" height="26" aria-hidden="true"></i>
+            </div>
+            <div style="font-weight: 800; color: var(--on-surface);">${b.title}</div>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);">${b.desc}</div>
+            <span class="${unlocked ? `badge-emerald` : `badge-brass`}">
+              ${unlocked ? `کسب‌شده ✓` : `در انتظار فتح`}
+            </span>
+          </article>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById(`leaderboard-body`);
+      if (!tbody) return;
+
+      const correct = countCorrect(appState);
+      const attempted = countAttempted(appState);
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      const studentEntry = {
+        name: appState.studentName ? `${appState.studentName} (شما)` : `دانش‌آموز فعلی (شما)`,
+        score: appState.score,
+        completed: correct,
+        accuracy: acc,
+        isCurrent: true
+      };
+
+      const rows = PEER_BENCHMARKS.map(function (p) {
+        return Object.assign({ isCurrent: false }, p);
+      });
+      rows.push(studentEntry);
+      rows.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return b.accuracy - a.accuracy;
+      });
+
+      tbody.innerHTML = rows.map(function (r, idx) {
+        return `
+          <tr class="${r.isCurrent ? `is-current-student` : ``}">
+            <td>${toFa(idx + 1)}</td>
+            <td>${r.name}</td>
+            <td><span class="badge-brass">${getRankTitle(r.score)}</span></td>
+            <td>${toFa(r.score)} امتیاز</td>
+            <td>${toFa(r.completed)} از ${toFa(QUESTIONS.length)}</td>
+            <td>${toFa(r.accuracy)}٪</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* Progress Report & Export */
+    function renderReport() {
+      const stageBars = document.getElementById(`stage-mastery-bars`);
+      const typeBars = document.getElementById(`type-mastery-bars`);
+      if (!stageBars || !typeBars) return;
+
+      stageBars.innerHTML = STAGES.map(function (st) {
+        const total = QUESTIONS.filter(function (q) { return q.stage === st.id; }).length;
+        const done = countCorrectInStage(appState, st.id);
+        const pct = Math.round((done / total) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>مرحله ${toFa(st.id)}: ${st.title}</span>
+              <span>${toFa(pct)}٪ (${toFa(done)}/${toFa(total)})</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      typeBars.innerHTML = Object.keys(TYPE_LABELS).map(function (tKey) {
+        const total = QUESTIONS.filter(function (q) { return q.type === tKey; }).length;
+        const done = QUESTIONS.filter(function (q) {
+          return q.type === tKey && appState.results[q.id] && appState.results[q.id].correct;
+        }).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${TYPE_LABELS[tKey]}</span>
+              <span>${toFa(pct)}٪ (${toFa(done)}/${toFa(total)})</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%; background: var(--primary);"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function exportProgressReport() {
+      const correct = countCorrect(appState);
+      const attempted = countAttempted(appState);
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const lines = [
+        `کارنامه بازی آموزشی درس هشتم دین و زندگی دوازدهم انسانی: بازگشت`,
+        `تهیه‌کننده محتوا: لیلا بیگی خردمند`,
+        `نام دانش‌آموز: ${appState.studentName || `ثبت‌نشده`}`,
+        `امتیاز کل: ${appState.score}`,
+        `چالش‌های صحیح: ${correct} از ${QUESTIONS.length}`,
+        `دقت پاسخ‌گویی: ${acc}%`,
+        `زمان کل فعالیت: ${formatTime(appState.totalTimeSec)}`,
+        `--- جزئیات مراحل ---`
+      ];
+      STAGES.forEach(function (st) {
+        const total = QUESTIONS.filter(function (q) { return q.stage === st.id; }).length;
+        const done = countCorrectInStage(appState, st.id);
+        lines.push(`مرحله ${st.id} (${st.title}): ${done} از ${total}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-bazgasht.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `برای تایید پاک‌سازی دوباره کلیک کنید`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> شروع مجدد از صفر`;
+      const keepName = appState.studentName;
+      appState = cloneDefaultState();
+      appState.studentName = keepName;
+      syncFilterChips();
+      rebuildQueue(true);
+      persistState();
+      renderAll();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
